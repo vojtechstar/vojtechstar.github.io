@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vojtechstar – projekty</title>
+  <meta name="description" content="Portfolio projektů vojtechstar: aplikace pro macOS a další.">
+  <meta name="theme-color" content="#fbfbfd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="scrollbar" aria-hidden="true"></div>
+
+  <a class="visually-hidden" href="#projekty">Přeskočit na projekty</a>
+
+  <header class="nav">
+    <div class="wide">
+      <a class="nav-brand" href="./">vojtechstar</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-links">
+          <li><a href="#projekty">Projekty</a></li>
+          <li><a href="#o-mne">O mně</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="wide" data-scroll="exit">
+        <h1 class="intro-name" data-letters>vojtechstar</h1>
+        <p class="intro-lead" data-reveal="up">Navrhuji a stavím aplikace pro Mac. Tady jsou projekty, na kterých pracuji.</p>
+      </div>
+    </section>
+
+    <section class="projects" id="projekty" aria-labelledby="projekty-nadpis">
+      <div class="wide">
+        <div class="section-head">
+          <h2 class="section-title" id="projekty-nadpis" data-reveal="mask">Projekty</h2>
+          <p class="section-note" id="projekty-pocet" data-reveal="up"></p>
+        </div>
+        <!-- Dlaždice se vykreslí ze seznamu v assets/projekty.js -->
+        <div class="project-grid" id="projekty-mrizka"></div>
+        <noscript><p>Pro zobrazení projektů zapni JavaScript, nebo přejdi rovnou na <a href="projekty/sprava-domu.html">Správu domů</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="about" id="o-mne" aria-labelledby="o-mne-nadpis">
+      <div class="wide about-grid">
+        <h2 class="section-title" id="o-mne-nadpis" data-reveal="mask">O mně</h2>
+        <div class="about-text" data-words data-scroll="read">
+          <p>Učím se stavět nativní aplikace pro macOS ve SwiftUI. Každý projekt tady začal konkrétním problémem, který jsem chtěl vyřešit lépe než tabulkou.</p>
+          <p>Zajímá mě, aby software působil klidně a samozřejmě, i když pod ním leží spousta pravidel a lhůt.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wide">
+      <span>© <span data-rok>2026</span> vojtechstar</span>
+      <span>Hostováno na GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Ilustrace pro dlaždici Správy domů (náhrada za screenshot) -->
+  <template id="nahled-sprava-domu">
+    <div class="mac" aria-hidden="true">
+      <div class="mac-bar"><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-title">Správa domů</span></div>
+      <div class="mac-body">
+        <div class="mac-side">
+          <div class="mac-group">Správa domu</div>
+          <div class="mac-item is-on"><i></i>Přehled domu</div>
+          <div class="mac-item"><i></i>Jednotky a vlastníci</div>
+          <div class="mac-item"><i></i>Revize a prohlídky</div>
+          <div class="mac-item"><i></i>Záruky na opravy</div>
+        </div>
+        <div class="mac-main">
+          <p class="mac-h">Bytový dům Na Výsluní 12</p>
+          <p class="mac-sub">Ukázková data</p>
+          <div class="kpis">
+            <div class="kpi"><b>24</b><span>jednotek</span></div>
+            <div class="kpi"><b>31</b><span>vlastníků</span></div>
+            <div class="kpi"><b>9 z 12</b><span>revizí v pořádku</span></div>
+            <div class="kpi"><b>2</b><span>záruky brzy končí</span></div>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="light light--bad"></span>Revize elektroinstalace<em>po termínu</em></div>
+            <div class="row"><span class="light light--warn"></span>Prohlídka výtahu<em>za 14 dní</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="assets/projekty.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>

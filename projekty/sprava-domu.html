@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Správa domů – vojtechstar</title>
+  <meta name="description" content="Správa domů: aplikace pro macOS, která drží agendu výboru SVJ na jednom místě. Revize, záruky, jednotky a vlastníci.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <!-- Barva tohoto projektu -->
+  <style>:root { --acc: #2f9e78; --acc-soft: #a6e3cb; }</style>
+</head>
+<body class="page-dark">
+  <div class="scrollbar" aria-hidden="true"></div>
+
+  <a class="visually-hidden" href="#funkce">Přeskočit na funkce</a>
+
+  <header class="nav nav--dark">
+    <div class="wide">
+      <a class="nav-brand" href="../">vojtechstar</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-links">
+          <li><a href="../#projekty">Projekty</a></li>
+          <li><a href="../#o-mne">O mně</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="subnav">
+    <div class="wide">
+      <span class="subnav-title">Správa domů</span>
+      <ul class="subnav-links">
+        <li><a href="#funkce">Funkce</a></li>
+        <li><a href="#technologie">Technologie</a></li>
+        <li><a href="#plan">Plán vývoje</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= Úvod ================= -->
+    <section class="hero">
+      <div class="wrap" data-scroll="exit">
+        <p class="hero-kicker" data-reveal="up">Aplikace pro macOS</p>
+        <h1 class="hero-title" data-letters>Správa domů</h1>
+        <p class="hero-lead" data-reveal="up" style="--d:650ms">Revize, záruky, jednotky a vlastníci. <strong>Všechno, co výbor SVJ hlídá, na jednom místě.</strong></p>
+      </div>
+
+      <div class="hero-stage" data-scroll="enter">
+        <!-- Ilustrace okna. Až budeš mít screenshot, nahraď celý <div class="mac">…</div>
+             za: <img class="mac" src="../assets/img/sprava-domu-prehled.png" alt="Přehled domu v aplikaci Správa domů"> -->
+        <div class="mac" role="img" aria-label="Ilustrace obrazovky Přehled domu s ukazateli a stavem revizí">
+          <div class="mac-bar"><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-title">Správa domů</span></div>
+          <div class="mac-body">
+            <div class="mac-side">
+              <div class="mac-item is-dim"><i></i>Všechny domy</div>
+              <div class="mac-group">Správa domu</div>
+              <div class="mac-item is-on"><i></i>Přehled domu</div>
+              <div class="mac-item"><i></i>Jednotky a vlastníci</div>
+              <div class="mac-item"><i></i>Revize a prohlídky</div>
+              <div class="mac-item"><i></i>Záruky na opravy</div>
+              <div class="mac-group">Účetní kancelář</div>
+              <div class="mac-item is-dim"><i></i>Faktury</div>
+              <div class="mac-item is-dim"><i></i>Náklady</div>
+              <div class="mac-item is-dim"><i></i>Import z banky</div>
+            </div>
+            <div class="mac-main">
+              <p class="mac-h">Bytový dům Na Výsluní 12</p>
+              <p class="mac-sub">SVJ Na Výsluní 12, ukázková data</p>
+              <div class="kpis">
+                <div class="kpi"><b data-count="24">24</b><span>jednotek</span></div>
+                <div class="kpi"><b data-count="31">31</b><span>vlastníků</span></div>
+                <div class="kpi"><b data-count="9" data-suffix=" z 12">9 z 12</b><span>revizí v pořádku</span></div>
+                <div class="kpi"><b data-count="2">2</b><span>záruky brzy končí</span></div>
+              </div>
+              <div class="rows">
+                <div class="row"><span class="light light--bad"></span>Revize elektroinstalace<em>po termínu 12 dní</em></div>
+                <div class="row"><span class="light light--warn"></span>Prohlídka výtahu<em>za 14 dní</em></div>
+                <div class="row"><span class="light light--warn"></span>Záruka: oprava střechy<em>končí za 41 dní</em></div>
+                <div class="row"><span class="light"></span>Hasicí přístroje<em>v pořádku do 3/2027</em></div>
+                <div class="row"><span class="light"></span>Revize plynu<em>v pořádku do 9/2027</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Fakta ================= -->
+    <section class="facts" aria-label="Hlavní vlastnosti">
+      <div class="wide facts-grid" data-stagger=".fact">
+        <div class="fact" data-reveal="up">
+          <h3>Více domů v jedné aplikaci</h3>
+          <p>Každý dům má své jednotky, vlastníky, revize i záruky. Mezi domy se přepíná jedním kliknutím.</p>
+        </div>
+        <div class="fact" data-reveal="up">
+          <h3>Upozorní včas</h3>
+          <p>macOS připomene blížící se revizi i konec záruky, u záruk 60 a 14 dní předem.</p>
+        </div>
+        <div class="fact" data-reveal="up">
+          <h3>Data zůstávají na Macu</h3>
+          <p>Bez cloudu a bez účtu. Aplikace běží v sandboxu a každý den si sama udělá zálohu.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Manifest ================= -->
+    <section class="manifest" data-scroll="pin" aria-label="K čemu aplikace je">
+      <div class="manifest-sticky">
+        <div class="wide">
+          <p class="manifest-text" data-words>Výbor SVJ hlídá desítky termínů, smluv a záruk. Většinou v tabulkách, e-mailech a šuplíku. <strong>Správa domů je dá na jedno místo a ozve se sama, když je čas.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Revize ================= -->
+    <section class="feature" id="funkce">
+      <div class="wide feature-grid">
+        <div class="feature-copy">
+          <p class="feature-name" data-reveal="up">Revize a prohlídky</p>
+          <h2 class="feature-title" data-reveal="mask" style="--d:120ms">Žádná lhůta už neuteče.</h2>
+          <p class="feature-text" data-reveal="up" style="--d:260ms">Dvanáct běžných typů zařízení má předvyplněné lhůty kontrol. Aplikace z nich spočítá další termíny a ukáže je v <strong>kalendáři na celý rok</strong>, včetně historie kontrol, zjištěných závad a příloh.</p>
+        </div>
+        <div class="panel" data-reveal="right" role="img" aria-label="Ilustrace ročního kalendáře revizí">
+          <div class="panel-h"><b>Kalendář revizí</b><span>prosinec 2026 až květen 2027</span></div>
+          <div class="months" data-stagger=".chip">
+            <div class="month"><small>prosinec</small><span class="chip chip--bad">Elektroinstalace</span></div>
+            <div class="month"><small>leden</small><span class="chip chip--warn">Výtah</span></div>
+            <div class="month"><small>únor</small></div>
+            <div class="month"><small>březen</small><span class="chip">Hasicí přístroje</span><span class="chip">Hydranty</span></div>
+            <div class="month"><small>duben</small><span class="chip">Hromosvod</span></div>
+            <div class="month"><small>květen</small><span class="chip">Komíny</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Záruky ================= -->
+    <section class="feature feature--light feature--flip">
+      <div class="wide feature-grid">
+        <div class="feature-copy">
+          <p class="feature-name" data-reveal="up">Záruky na opravy</p>
+          <h2 class="feature-title" data-reveal="mask" style="--d:120ms">Reklamace dřív, než záruka skončí.</h2>
+          <p class="feature-text" data-reveal="up" style="--d:260ms">U každé převzaté opravy je dodavatel, cena, smlouva a předávací protokol. Na časové ose je vidět, <strong>co ještě platí a co brzy končí</strong>, a reklamace se zapisují přímo k opravě.</p>
+        </div>
+        <div class="panel" data-reveal="left" role="img" aria-label="Ilustrace časové osy záruk">
+          <div class="panel-h"><b>Záruky</b><span>Na Výsluní 12</span></div>
+          <div class="warranty" data-scroll="enter">
+            <div class="w-row"><span>Oprava střechy</span><div class="w-track"><div class="w-bar w-bar--soon" style="left:4%;right:30%">brzy končí</div><div class="w-today"></div></div></div>
+            <div class="w-row"><span>Výměna oken</span><div class="w-track"><div class="w-bar" style="left:30%;right:0">platí</div><div class="w-today"></div></div></div>
+            <div class="w-row"><span>Zateplení fasády</span><div class="w-track"><div class="w-bar" style="left:44%;right:0">platí</div><div class="w-today"></div></div></div>
+            <div class="w-row"><span>Nový zvonkový panel</span><div class="w-track"><div class="w-bar w-bar--over" style="left:0;right:52%">skončila</div><div class="w-today"></div></div></div>
+            <div class="w-axis"><span></span><div><span>2022</span><span>2024</span><span>dnes</span><span>2028</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Jednotky ================= -->
+    <section class="feature feature--soft">
+      <div class="wide feature-grid">
+        <div class="feature-copy">
+          <p class="feature-name" data-reveal="up">Jednotky a vlastníci</p>
+          <h2 class="feature-title" data-reveal="mask" style="--d:120ms">Kdo vlastní co a odkdy.</h2>
+          <p class="feature-text" data-reveal="up" style="--d:260ms">Jednotky s podíly na společných částech domu, vlastníci s kontakty a <strong>celá historie vlastnictví</strong>. Při prodeji bytu se nic nepřepisuje, jen přibude nový záznam.</p>
+        </div>
+        <div class="panel" data-reveal="scale" role="img" aria-label="Ilustrace tabulky jednotek a podílů">
+          <div class="panel-h"><b>Jednotky</b><span>24 jednotek</span></div>
+          <table class="units" data-scroll="enter" data-stagger="tbody tr">
+            <thead><tr><th>Jednotka</th><th>Vlastník</th><th>Podíl</th></tr></thead>
+            <tbody>
+              <tr><td>12/1</td><td>Jana Nováková</td><td><span class="share" style="width:46px"></span>4,62 %</td></tr>
+              <tr><td>12/2</td><td>Petr a Eva Dvořákovi</td><td><span class="share" style="width:54px"></span>5,40 %</td></tr>
+              <tr><td>12/3</td><td>Martin Král</td><td><span class="share" style="width:33px"></span>3,28 %</td></tr>
+              <tr><td>12/4</td><td>Lucie Benešová</td><td><span class="share" style="width:46px"></span>4,62 %</td></tr>
+              <tr><td>12/5</td><td>Tomáš Veselý</td><td><span class="share" style="width:61px"></span>6,10 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Paleta ================= -->
+    <section class="feature">
+      <div class="wrap" style="text-align:center">
+        <p class="feature-name" data-reveal="up">Příkazová paleta</p>
+        <h2 class="feature-title" data-reveal="mask" style="--d:120ms">⌘K a jste tam.</h2>
+        <p class="feature-text" data-reveal="up" style="margin-inline:auto;--d:260ms">Stačí napsat pár písmen a paleta najde dům, vlastníka, revizi nebo záruku. <strong>Diakritiku psát nemusíte.</strong></p>
+      </div>
+      <div class="wrap" style="margin-top:56px">
+        <div class="panel palette" data-typing data-scroll="enter" data-stagger=".palette-item, .palette-foot" role="img" aria-label="Ilustrace příkazové palety s hledáním slova výtah">
+          <div class="palette-input">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="#8a8a8e" stroke-width="2"/><path d="M13 13l5 5" stroke="#8a8a8e" stroke-width="2" stroke-linecap="round"/></svg>
+            <span><span data-type="vytah">vytah</span><span class="caret"></span></span>
+          </div>
+          <div class="palette-list">
+            <div class="palette-item is-on"><span>Prohlídka výtahu<small>Revize, Na Výsluní 12, za 14 dní</small></span><kbd>↩</kbd></div>
+            <div class="palette-item"><span>Oprava výtahové šachty<small>Záruka, platí do 8/2028</small></span><kbd></kbd></div>
+            <div class="palette-item"><span>Výtah, zadní vchod<small>Zařízení, Pod Lipami 4</small></span><kbd></kbd></div>
+          </div>
+          <div class="palette-foot"><span>3 výsledky</span><span>↑↓ výběr, ↩ otevřít</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Technologie ================= -->
+    <section class="specs" id="technologie">
+      <div class="wrap">
+        <h2 class="section-title" data-reveal="mask">Technologie</h2>
+        <table class="specs-table">
+          <tbody data-stagger="tr">
+            <tr data-reveal="up"><th scope="row">Platforma</th><td>macOS 26 a novější<span>Nativní aplikace, ne web v okně.</span></td></tr>
+            <tr data-reveal="up"><th scope="row">Jazyk a rozhraní</th><td>Swift a SwiftUI<span>NavigationSplitView, Swift Charts, Observation.</span></td></tr>
+            <tr data-reveal="up"><th scope="row">Data</th><td>Lokální soubory JSON v sandboxu aplikace<span>Bez serveru a bez účtu. Automatická denní záloha, posledních 14 záloh.</span></td></tr>
+            <tr data-reveal="up"><th scope="row">Upozornění</th><td>Systémová oznámení macOS<span>Blížící se revize a konec záruk.</span></td></tr>
+            <tr data-reveal="up"><th scope="row">Účetnictví</th><td>Podklady pro účetní, ne účetní program<span>Podvojné účetnictví SVJ dál vede účetní ve svém programu.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= Plán ================= -->
+    <section class="hscroll" id="plan" data-scroll="pin">
+      <div class="hscroll-sticky">
+        <div class="wrap hscroll-head">
+          <h2 class="section-title">Plán vývoje</h2>
+          <p>Kam aplikace míří dál. Posouvej a projeď celou cestu.</p>
+        </div>
+        <div class="hscroll-line" aria-hidden="true"><span></span></div>
+        <ol class="hscroll-track">
+          <li class="step step--done"><span class="step-num" aria-hidden="true">1</span><h3>Domy, jednotky, revize a záruky</h3><p>Základ evidence pro výbor SVJ.</p><span class="badge badge--done">Hotovo</span></li>
+          <li class="step"><span class="step-num" aria-hidden="true">2</span><h3>Platby</h3><p>Předpisy plateb, párování plateb z banky podle variabilního symbolu, dlužníci a upomínky v PDF.</p><span class="badge badge--next">Další na řadě</span></li>
+          <li class="step"><span class="step-num" aria-hidden="true">3</span><h3>Náklady a fond oprav</h3><p>Náklady domu, dodavatelé, fond oprav a export podkladů pro účetní.</p><span class="badge badge--next">Plánováno</span></li>
+          <li class="step"><span class="step-num" aria-hidden="true">4</span><h3>Zabezpečení</h3><p>Zámek aplikace a šifrované zálohy před prací se skutečnými údaji.</p><span class="badge badge--next">Plánováno</span></li>
+          <li class="step"><span class="step-num" aria-hidden="true">5</span><h3>Vyúčtování služeb</h3><p>Měřidla, odečty a roční vyúčtování služeb.</p><span class="badge badge--next">Plánováno</span></li>
+        </ol>
+      </div>
+    </section>
+    <div class="note" style="padding-top:56px">
+      <div class="wrap">
+        <p>Obrázky na této stránce jsou ilustrace se smyšlenými daty. Aplikace je pomůcka pro evidenci a nenahrazuje účetní ani právní poradenství.</p>
+      </div>
+    </div>
+
+    <div class="backlink"><a href="../#projekty">Zpět na všechny projekty</a></div>
+  </main>
+
+  <footer class="footer footer--dark">
+    <div class="wide">
+      <span>© <span data-rok>2026</span> vojtechstar</span>
+      <span>Hostováno na GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>
