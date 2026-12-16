@@ -5,7 +5,7 @@
    a podle průběhu schnutí vypíše vlhkost od 60 % do 8 %.
 
    Hranice musí odpovídat truhlarstvi.css:
-     --s3    = (p - 0.50) / 0.22
+     --s3    = (p - 0.298) / 0.113
      --sucho = (s3 - 0.42) / 0.55
    ========================================================== */
 
@@ -21,7 +21,7 @@
   function aktualizuj() {
     var p = parseFloat(cesta.style.getPropertyValue("--p"));
     if (isNaN(p)) p = 1; // bez animací ukáže konečný stav
-    var s3 = omez((p - 0.50) / 0.22);
+    var s3 = omez((p - 0.298) / 0.113);
     var sucho = omez((s3 - 0.42) / 0.55);
     displej.textContent = Math.round(60 - sucho * 52) + " %";
   }

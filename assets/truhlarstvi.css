@@ -11,13 +11,15 @@
        --s2   průběh scény Pila     (0 až 1)
        --s3   průběh scény Sušení   (0 až 1)
        --s4   průběh scény Dílna    (0 až 1)
-       --x12  přechod Les → Pila    (0 až 1)
-       --x23  přechod Pila → Sušení (0 až 1)
-       --x34  přechod Sušení → Dílna (0 až 1)
+       --s5   průběh scény Spojování (0 až 1)
+       --s6   průběh scény Povrch   (0 až 1)
+       --s7   průběh scény Židle    (0 až 1)
+       --x12 … --x67  přechody mezi sousedními scénami (0 až 1)
      Každá scéna si ze „svého“ čísla odvodí pohyb jednotlivých
      částí kresby (pád stromu, jízdu kmene, skládání hranice…).
-     Když přidáš scénu, uprav hranice níže v .anim .cesta
-     a stejná čísla i v truhlarstvi.js (vlhkoměr).
+     Každá scéna má na ose stejný díl (1/7). Hranice jsou níže
+     v .anim .cesta; hranice scény Sušení jsou zopakované
+     v truhlarstvi.js (vlhkoměr).
    ========================================================== */
 
 .page-papir {
@@ -70,7 +72,7 @@
 
 /* ---------- Skládací metr s etapami ---------- */
 
-.metr { --znacka: calc(var(--p, 1) * 4 / 7 * 100%); /* 4 hotové scény ze 7 etap */ }
+.metr { --znacka: calc(var(--p, 1) * 100%); }
 .metr-latka {
   position: relative; height: 26px;
   border: 1.5px solid var(--inkoust); border-radius: 2px;
@@ -101,13 +103,13 @@
   font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--inkoust);
 }
 .metr-etapy li { padding-left: 6px; white-space: nowrap; }
-.metr-etapy .brzy { color: var(--tuzka); opacity: .55; }
 
 /* ---------- Cesta dřeva: základ (bez animací) ----------
    Scény jsou pod sebou a ukazují konečný stav. */
 
 .cesta {
-  --s1: 1; --s2: 1; --s3: 1; --s4: 1; --x12: 1; --x23: 1; --x34: 1;
+  --s1: 1; --s2: 1; --s3: 1; --s4: 1; --s5: 1; --s6: 1; --s7: 1;
+  --x12: 1; --x23: 1; --x34: 1; --x45: 1; --x56: 1; --x67: 1;
   padding: 24px 0 96px;
 }
 .lk-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -226,19 +228,88 @@
 .dil-obrys, .dil-cislo { opacity: var(--deleni); }
 .fosna-dilna-obrys, .spary { opacity: calc(1 - var(--deleni)); }
 
+/* Scéna 5: Spojování – dlab, čep, klíh, kolík */
+.scena--spojovani {
+  --sek:   clamp(0, calc(var(--s5) / 0.38), 1);                  /* dlab se prohlubuje */
+  --zasun: clamp(0, calc((var(--s5) - 0.45) / 0.3), 1);          /* příčka se zasouvá */
+  --kol:   clamp(0, calc((var(--s5) - 0.8) / 0.12), 1);          /* kolík */
+}
+.dlab { transform-origin: 540px 355px; transform: scaleX(var(--sek)); }
+.dlato {
+  transform: translateX(calc((1 - var(--sek)) * 45px + clamp(0, calc((var(--s5) - 0.4) * 10), 1) * 500px));
+  opacity: clamp(0, calc(1 - (var(--s5) - 0.4) * 10), 1);
+}
+.triska { opacity: calc(clamp(0, calc(var(--sek) * 7 - var(--t)), 1) * (1 - var(--zasun))); }
+.pricka { transform: translateX(calc((1 - var(--zasun)) * 520px)); }
+.klih { opacity: clamp(0, calc((var(--s5) - 0.42) * 12), 1); }
+.scena svg .kolik { transform-box: fill-box; transform-origin: center; transform: scale(var(--kol)); }
+.pozn-dlab  { opacity: clamp(0, calc((var(--s5) - 0.08) * 8), 1); }
+.pozn-cep   { opacity: clamp(0, calc((var(--s5) - 0.62) * 8), 1); }
+.pozn-kolik { opacity: clamp(0, calc((var(--s5) - 0.85) * 8), 1); }
+
+/* Scéna 6: Povrch – broušení, pak olej zleva doprava */
+.scena--povrch {
+  --brus:  clamp(0, calc(var(--s6) / 0.35), 1);
+  --olej:  clamp(0, calc((var(--s6) - 0.4) / 0.45), 1);
+  --lesk:  clamp(0, calc((var(--s6) - 0.88) / 0.12), 1);
+}
+.spalik {
+  transform: translateX(calc(var(--brus) * 160px));
+  opacity: clamp(0, calc((0.37 - var(--s6)) * 30), 1);
+}
+.prach-brus { opacity: calc(min(calc(var(--brus) * 3), 1) * clamp(0, calc((0.4 - var(--s6)) * 20), 1)); }
+.zrnitost { opacity: clamp(0, calc((0.4 - var(--s6)) * 20), 1); }
+.zrno { opacity: calc(clamp(0, calc((var(--brus) * 3 - var(--z)) * 20), 1) * clamp(0, calc((var(--z) + 1 - var(--brus) * 3) * 20), 1)); }
+.zrno:last-child { opacity: clamp(0, calc((var(--brus) * 3 - 2) * 20), 1); }
+/* olejová vrstva se odkrývá zleva doprava (ořez zprava) */
+.olej-vrstva { clip-path: inset(0 calc((1 - var(--olej)) * 100%) 0 0); }
+.stetec {
+  transform: translateX(calc(var(--olej) * 354px - 25px));
+  opacity: calc(clamp(0, calc((var(--s6) - 0.38) * 20), 1) * clamp(0, calc((0.9 - var(--s6)) * 20), 1));
+}
+.lesk { opacity: calc(var(--lesk) * .9); }
+.plechovka { opacity: clamp(0, calc((var(--s6) - 0.3) * 8), 1); }
+.pozn-olej { opacity: clamp(0, calc((var(--s6) - 0.42) * 8), 1); }
+
+/* Scéna 7: Židle – nakreslí se linkou, vybarví, zhoupne se cedulka */
+.scena--zidle {
+  --linka:   clamp(0, calc(var(--s7) / 0.4), 1);
+  --barva:   clamp(0, calc((var(--s7) - 0.3) / 0.25), 1);
+  --cedulka: clamp(0, calc((var(--s7) - 0.5) / 0.25), 1);
+  --kruhy7:  clamp(0, calc((var(--s7) - 0.55) / 0.45), 1);
+}
+.zidle-linka path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--linka)); }
+.zidle-vypln { opacity: var(--barva); }
+.stin { opacity: calc(var(--barva) * .12); }
+.cedulka {
+  transform-origin: 554px 212px;
+  transform: rotate(calc((1 - var(--cedulka)) * -35deg));
+  opacity: clamp(0, calc(var(--cedulka) * 3), 1);
+}
+.kruhy-pozadi path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, calc(var(--kruhy7) * 11 - var(--r)), 1));
+}
+
 /* ---------- Cesta dřeva: s animacemi ----------
    Sekce je vysoká a vnitřek se přišpendlí na obrazovku.
    Scény leží přes sebe a prolínají se. */
 
 .anim .cesta {
-  --s1:  clamp(0, calc(var(--p, 0) / 0.20), 1);
-  --x12: clamp(0, calc((var(--p, 0) - 0.205) / 0.035), 1);
-  --s2:  clamp(0, calc((var(--p, 0) - 0.24) / 0.22), 1);
-  --x23: clamp(0, calc((var(--p, 0) - 0.465) / 0.035), 1);
-  --s3:  clamp(0, calc((var(--p, 0) - 0.50) / 0.22), 1);
-  --x34: clamp(0, calc((var(--p, 0) - 0.725) / 0.035), 1);
-  --s4:  clamp(0, calc((var(--p, 0) - 0.76) / 0.23), 1);
-  height: 1000vh; padding: 0;
+  --s1:  clamp(0, calc(var(--p, 0) / 0.125), 1);
+  --x12: clamp(0, calc((var(--p, 0) - 0.127) / 0.028), 1);
+  --s2:  clamp(0, calc((var(--p, 0) - 0.155) / 0.113), 1);
+  --x23: clamp(0, calc((var(--p, 0) - 0.270) / 0.028), 1);
+  --s3:  clamp(0, calc((var(--p, 0) - 0.298) / 0.113), 1);
+  --x34: clamp(0, calc((var(--p, 0) - 0.413) / 0.028), 1);
+  --s4:  clamp(0, calc((var(--p, 0) - 0.441) / 0.113), 1);
+  --x45: clamp(0, calc((var(--p, 0) - 0.555) / 0.028), 1);
+  --s5:  clamp(0, calc((var(--p, 0) - 0.583) / 0.113), 1);
+  --x56: clamp(0, calc((var(--p, 0) - 0.698) / 0.028), 1);
+  --s6:  clamp(0, calc((var(--p, 0) - 0.726) / 0.113), 1);
+  --x67: clamp(0, calc((var(--p, 0) - 0.841) / 0.028), 1);
+  --s7:  clamp(0, calc((var(--p, 0) - 0.869) / 0.113), 1);
+  height: 1750vh; padding: 0;
 }
 .anim .cesta-sticky {
   position: sticky; top: 0; height: 100vh;
@@ -246,8 +317,8 @@
   display: flex; flex-direction: column;
 }
 .anim .metr { margin-bottom: 22px; flex: none; }
-.anim .metr-etapy li:not(.brzy) {
-  opacity: calc(0.4 + 0.6 * clamp(0, calc((var(--p, 0) * 4 - var(--i)) * 20 + 1), 1));
+.anim .metr-etapy li {
+  opacity: calc(0.4 + 0.6 * clamp(0, calc((var(--p, 0) * 7 - var(--i)) * 20 + 1), 1));
 }
 .anim .cesta-ram { position: relative; flex: 1; min-height: 0; display: block; }
 .anim .scena {
@@ -259,16 +330,26 @@
 .anim .scena svg { flex: 0 1 auto; min-height: 0; width: 100%; height: auto; max-height: 100%; }
 .anim .popis { flex: none; }
 
-/* prolínání scén */
-.anim .scena--les    { opacity: calc(1 - var(--x12)); }
-.anim .scena--pila   { opacity: calc(var(--x12) * (1 - var(--x23))); }
-.anim .scena--suseni { opacity: calc(var(--x23) * (1 - var(--x34))); }
-.anim .scena--dilna  { opacity: var(--x34); }
+/* prolínání scén: každá se objeví s předchozím přechodem a zmizí s dalším */
+.anim .scena--les       { opacity: calc(1 - var(--x12)); }
+.anim .scena--pila      { opacity: calc(var(--x12) * (1 - var(--x23))); }
+.anim .scena--suseni    { opacity: calc(var(--x23) * (1 - var(--x34))); }
+.anim .scena--dilna     { opacity: calc(var(--x34) * (1 - var(--x45))); }
+.anim .scena--spojovani { opacity: calc(var(--x45) * (1 - var(--x56))); }
+.anim .scena--povrch    { opacity: calc(var(--x56) * (1 - var(--x67))); }
+.anim .scena--zidle     { opacity: var(--x67); }
 /* popisky se nepřekrývají: starý zmizí dřív, než se objeví nový */
-.anim .scena--les .popis    { opacity: clamp(0, calc(1 - var(--x12) * 2), 1); }
-.anim .scena--pila .popis   { opacity: min(clamp(0, calc(var(--x12) * 2 - 1), 1), clamp(0, calc(1 - var(--x23) * 2), 1)); }
-.anim .scena--suseni .popis { opacity: min(clamp(0, calc(var(--x23) * 2 - 1), 1), clamp(0, calc(1 - var(--x34) * 2), 1)); }
-.anim .scena--dilna .popis  { opacity: clamp(0, calc(var(--x34) * 2 - 1), 1); }
+.anim .scena .popis {
+  --in: 1; --out: 0;
+  opacity: min(clamp(0, calc(var(--in) * 2 - 1), 1), clamp(0, calc(1 - var(--out) * 2), 1));
+}
+.anim .scena--les .popis       { --in: 1;         --out: var(--x12); }
+.anim .scena--pila .popis      { --in: var(--x12); --out: var(--x23); }
+.anim .scena--suseni .popis    { --in: var(--x23); --out: var(--x34); }
+.anim .scena--dilna .popis     { --in: var(--x34); --out: var(--x45); }
+.anim .scena--spojovani .popis { --in: var(--x45); --out: var(--x56); }
+.anim .scena--povrch .popis    { --in: var(--x56); --out: var(--x67); }
+.anim .scena--zidle .popis     { --in: var(--x67); --out: 0; }
 
 /* drobné pohyby, které běží samy (pila jede, vítr fouká) */
 .anim .listy { animation: listy .16s linear infinite alternate; }
@@ -281,6 +362,14 @@
 @keyframes vanek { to { stroke-dashoffset: -132; } }
 .anim .hoblina-letici { transform-box: fill-box; transform-origin: center; animation: letici .5s linear infinite; }
 @keyframes letici { to { transform: rotate(360deg); } }
+.anim .palicka { animation: uder .45s ease-in infinite; }
+@keyframes uder { 0% { transform: translateX(28px); } 75% { transform: translateX(0); } 100% { transform: translateX(28px); } }
+.anim .spoj-bod { animation: pulz 1.6s ease-in-out infinite; }
+@keyframes pulz { 50% { opacity: .25; } }
+.anim .spalik-pohyb { animation: brus .3s ease-in-out infinite alternate; }
+@keyframes brus { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+.anim .stetec-houpani { animation: tah .7s ease-in-out infinite alternate; }
+@keyframes tah { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
 
 /* ---------- Dílna ---------- */
 
@@ -303,12 +392,13 @@
   .metr-etapy { font-size: 11px; }
   .metr-etapy li { padding-left: 2px; }
   .anim .cesta-sticky { padding-top: 116px; }
-  .anim .cesta { height: 840vh; }
+  .anim .cesta { height: 1450vh; }
   .popis-t { font-size: 15px; }
   .dilna-sloupce { grid-template-columns: 1fr; gap: 24px; }
 }
 
 /* Kdo má zapnuté Omezit pohyb: nic nekmitá ani netočí */
 @media (prefers-reduced-motion: reduce) {
-  .listy, .kolo, .pilina, .vanek, .hoblina-letici { animation: none !important; }
+  .listy, .kolo, .pilina, .vanek, .hoblina-letici,
+  .palicka, .spoj-bod, .spalik-pohyb, .stetec-houpani { animation: none !important; }
 }
