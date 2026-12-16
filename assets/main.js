@@ -184,7 +184,7 @@
       if (start === null) start = t;
       var x = Math.min(1, (t - start) / trvani);
       var e = 1 - Math.pow(1 - x, 4);
-      el.textContent = Math.round(cil * e) + pripona;
+      el.textContent = Math.round(cil * e).toLocaleString("cs-CZ") + pripona;
       if (x < 1) requestAnimationFrame(krok);
     }
     el.textContent = "0" + pripona;

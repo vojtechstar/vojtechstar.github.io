@@ -66,32 +66,58 @@
 
   <!-- Ilustrace pro dlaždici Správy domů (náhrada za screenshot) -->
   <template id="nahled-sprava-domu">
-    <div class="mac" aria-hidden="true">
-      <div class="mac-bar"><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-title">Správa domů</span></div>
-      <div class="mac-body">
-        <div class="mac-side">
-          <div class="mac-group">Správa domu</div>
-          <div class="mac-item is-on"><i></i>Přehled domu</div>
-          <div class="mac-item"><i></i>Jednotky a vlastníci</div>
-          <div class="mac-item"><i></i>Revize a prohlídky</div>
-          <div class="mac-item"><i></i>Záruky na opravy</div>
-        </div>
-        <div class="mac-main">
-          <p class="mac-h">Bytový dům Na Výsluní 12</p>
-          <p class="mac-sub">Ukázková data</p>
-          <div class="kpis">
-            <div class="kpi"><b>24</b><span>jednotek</span></div>
-            <div class="kpi"><b>31</b><span>vlastníků</span></div>
-            <div class="kpi"><b>9 z 12</b><span>revizí v pořádku</span></div>
-            <div class="kpi"><b>2</b><span>záruky brzy končí</span></div>
+    <div class="mac mac--app" aria-hidden="true">
+          <div class="mac-bar"><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-title">Přehled domu</span></div>
+          <div class="mac-body">
+            <div class="mac-side">
+              <div class="app-house"><i></i><span><b>SVJ Lipová 1234</b><small>16 jednotek</small></span></div>
+              <div class="mac-group">Správa domu</div>
+              <div class="mac-item is-on"><i></i>Přehled domu</div>
+              <div class="mac-item"><i></i>Jednotky a vlastníci</div>
+              <div class="mac-item"><i></i>Revize a prohlídky</div>
+              <div class="mac-item"><i></i>Záruky na opravy</div>
+              <div class="mac-group">Účetní kancelář (původní)</div>
+              <div class="mac-item"><i></i>Přehled</div>
+              <div class="mac-item"><i></i>Tok peněz</div>
+              <div class="mac-item"><i></i>Časostroj</div>
+              <div class="mac-item"><i></i>Vydané faktury</div>
+              <div class="mac-item"><i></i>Náklady</div>
+              <div class="mac-item"><i></i>Klienti</div>
+              <div class="mac-item"><i></i>Import z banky</div>
+              <div class="app-foot"><span>Příkazy</span><kbd>⌘K</kbd></div>
+            </div>
+            <div class="mac-main">
+              <p class="mac-h">SVJ Lipová 1234</p>
+              <p class="mac-sub">Lipová 1234/5, 602 00 Brno</p>
+              <div class="kpis">
+                <div class="kpi kpi--blue"><span>Jednotky</span><b>16</b><small>15 bytů</small></div>
+                <div class="kpi kpi--purple"><span>Vlastníci</span><b>17</b><small>aktuální</small></div>
+                <div class="kpi kpi--teal"><span>Plocha</span><b>1&nbsp;120 m²</b><small>součet jednotek</small></div>
+                <div class="kpi kpi--green"><span>Revize po termínu</span><b>0</b><small>žádné otevřené závady</small></div>
+              </div>
+              <div class="app-cols">
+                <div class="app-card app-donut">
+                  <p class="app-card-h">Revize a prohlídky</p>
+                  <div class="donut-wrap"><div class="donut"></div><span class="donut-num"><b>11</b><small>zařízení</small></span></div>
+                  <ul class="legend">
+                    <li><i class="l-bad"></i>Po termínu<b>0</b></li>
+                    <li><i class="l-miss"></i>Chybí záznam<b>1</b></li>
+                    <li><i class="l-warn"></i>Blíží se<b>2</b></li>
+                    <li><i class="l-ok"></i>V pořádku<b>8</b></li>
+                  </ul>
+                </div>
+                <div class="app-card">
+                  <p class="app-card-h">Co je potřeba řešit</p>
+                  <div class="todo"><i class="t-miss"></i><span>Nouzové osvětlení<small>Únikové cesty</small></span><em class="e-miss">bez záznamu</em></div>
+                  <div class="todo"><i class="t-warn"></i><span>Hasicí přístroje (6 ks)<small>Chodby 1.–5. NP</small></span><em>15. 12. 2026</em></div>
+                  <div class="todo"><i class="t-warn"></i><span>Hromosvod<small>Střecha</small></span><em>20. 12. 2026</em></div>
+                  <div class="todo"><i class="t-ok"></i><span>Výtah, odborná prohlídka<small>Hlavní schodiště</small></span><em>25. 2. 2027</em></div>
+                  <div class="todo"><i class="t-ok"></i><span>Domovní plynovod, kontrola<small>Stoupačky</small></span><em>25. 4. 2027</em></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="rows">
-            <div class="row"><span class="light light--bad"></span>Revize elektroinstalace<em>po termínu</em></div>
-            <div class="row"><span class="light light--warn"></span>Prohlídka výtahu<em>za 14 dní</em></div>
-          </div>
         </div>
-      </div>
-    </div>
   </template>
 
   <script src="assets/projekty.js"></script>

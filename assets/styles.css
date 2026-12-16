@@ -668,3 +668,84 @@ a:hover { text-decoration: underline; }
   .step-num { font-size: 88px; }
   .anim .manifest { height: 220vh; }
 }
+
+/* ==========================================================
+   ILUSTRACE „PŘEHLED DOMU“ – vzhled podle skutečné aplikace
+   ========================================================== */
+
+.mac--app { --app-blue: #3b6ee8; font-size: 12.5px; }
+.mac--app .mac-body { grid-template-columns: 200px 1fr; min-height: 470px; }
+.mac--app .mac-side { display: flex; flex-direction: column; gap: 1px; padding: 12px 10px; background: #f4f4f6; }
+.app-house { display: flex; align-items: center; gap: 9px; background: #e6e6ea; border-radius: 9px; padding: 8px 10px; margin-bottom: 8px; }
+.app-house i { width: 14px; height: 16px; border-radius: 3px; background: var(--app-blue); flex: none; }
+.app-house b { display: block; font-size: 12.5px; }
+.app-house small { display: block; color: var(--m-muted); font-size: 10.5px; }
+.mac--app .mac-group { padding: 8px 6px 3px; font-size: 10.5px; }
+.mac--app .mac-item { padding: 5px 8px; border-radius: 7px; }
+.mac--app .mac-item i { width: 12px; height: 12px; border-radius: 3px; background: #8e8e93; opacity: .55; }
+.mac--app .mac-item.is-on { background: var(--app-blue); color: #fff; font-weight: 500; }
+.mac--app .mac-item.is-on i { background: #fff; opacity: .9; }
+.todo i { position: relative; }
+.todo i::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: rgba(255,255,255,.85); }
+.app-foot { margin-top: auto; padding: 12px 8px 2px; display: flex; justify-content: space-between; align-items: center; color: var(--app-blue); font-size: 11px; }
+.app-foot kbd { font-family: inherit; font-size: 10px; background: #e2e6f6; color: #6c7fb8; padding: 1px 5px; border-radius: 4px; }
+
+.mac--app .mac-main { padding: 20px 22px; }
+.mac--app .mac-h { font-size: 22px; }
+.mac--app .mac-sub { margin-bottom: 14px; }
+.mac--app .kpis { gap: 10px; }
+.mac--app .kpi { border-radius: 10px; padding: 10px 12px; border: 1px solid; }
+.mac--app .kpi span { display: block; font-size: 10.5px; color: var(--m-muted); }
+.mac--app .kpi b { font-size: 22px; margin: 2px 0 1px; }
+.mac--app .kpi small { display: block; font-size: 10px; color: var(--m-muted); }
+.kpi--blue   { background: #f1f5ff; border-color: #cfdcfb !important; } .kpi--blue b   { color: #3b6ee8; }
+.kpi--purple { background: #f6f2ff; border-color: #ddd0fb !important; } .kpi--purple b { color: #7b4be0; }
+.kpi--teal   { background: #f0fafb; border-color: #c8ecef !important; } .kpi--teal b   { color: #30a8bd; }
+.kpi--green  { background: #f1faf1; border-color: #cdeccd !important; } .kpi--green b  { color: #3fae4a; }
+
+.app-cols { display: grid; grid-template-columns: 0.75fr 1.6fr; gap: 12px; margin-top: 12px; }
+.app-card { background: #f6f6f7; border-radius: 10px; padding: 12px 14px; }
+.app-card-h { margin: 0 0 8px; font-weight: 600; font-size: 12px; }
+
+.donut {
+  --a: 32.7deg; --b: 98.2deg;
+  width: 112px; height: 112px; margin: 6px auto 10px; border-radius: 50%;
+  background: conic-gradient(#af52de 0 var(--a), #f0953a var(--a) var(--b), #5fc35a var(--b) 360deg);
+  display: grid; place-items: center;
+  -webkit-mask: radial-gradient(circle, transparent 34px, #000 35px);
+          mask: radial-gradient(circle, transparent 34px, #000 35px);
+  position: relative;
+}
+.donut-wrap { position: relative; width: 112px; margin: 6px auto 10px; }
+.donut-wrap .donut { margin: 0; }
+.donut-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut-num b { font-size: 22px; line-height: 1; letter-spacing: -0.02em; }
+.donut-num small { font-size: 9.5px; color: var(--m-muted); margin-top: 2px; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: 11px; }
+.legend li { display: flex; align-items: center; gap: 7px; padding: 2px 0; }
+.legend li b { margin-left: auto; font-weight: 600; }
+.legend i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.l-bad { background: #ff3b30; } .l-miss { background: #af52de; } .l-warn { background: #f0953a; } .l-ok { background: #5fc35a; }
+
+.todo { display: grid; grid-template-columns: 22px 1fr auto; gap: 9px; align-items: center; padding: 5px 0; }
+.todo i { width: 22px; height: 22px; border-radius: 6px; }
+.t-miss { background: #b45ee0; } .t-warn { background: #f0953a; } .t-ok { background: #5fc35a; }
+.todo span { font-size: 12px; }
+.todo small { display: block; font-size: 10px; color: var(--m-muted); }
+.todo em { font-style: normal; font-size: 11px; color: #1d1d1f; }
+.todo .e-miss { color: #af52de; }
+
+/* Při prvním zobrazení se graf „dokreslí“ */
+.anim .hero-stage .donut { animation: donut 1.6s var(--ease) .3s both; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --b { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes donut { from { --a: 0deg; --b: 0deg; } }
+
+@media (max-width: 900px) {
+  .app-cols { grid-template-columns: 1fr; }
+  .app-donut { display: none; }
+}
+@media (max-width: 640px) {
+  .mac--app .mac-body { grid-template-columns: 1fr; }
+  .mac--app .mac-side { display: none; }
+}
