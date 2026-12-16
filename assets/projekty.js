@@ -1,9 +1,9 @@
 /* ==========================================================
    SEZNAM PROJEKTŮ
-   Tady přidáváš nové projekty. Na úvodní stránce se zobrazí
-   v tomto pořadí; první s "hlavni: true" dostane velkou dlaždici.
+   Projekty zobrazené na úvodní stránce, v tomto pořadí.
+   První projekt s "hlavni: true" dostane velkou dlaždici.
 
-   Pole u projektu:
+   Pole projektu:
      id        – krátký název bez mezer a diakritiky
      nazev     – název projektu
      podtitul  – jedna věta, co projekt dělá
@@ -15,7 +15,7 @@
      hlavni    – true = velká dlaždice přes celou šířku
      obrazek   – (nepovinné) cesta k obrázku náhledu, např. "assets/img/muj.png"
      nahled    – (nepovinné) id šablony ilustrace v index.html
-   Když nevyplníš obrazek ani nahled, zobrazí se obecný náhled okna.
+   Bez obrazku i nahledu se zobrazí obecný náhled okna.
    ========================================================== */
 
 window.PROJEKTY = [
@@ -43,19 +43,4 @@ window.PROJEKTY = [
     hlavni: false,
     nahled: "nahled-letokruh"
   }
-
-  /* Vzor dalšího projektu: smaž řádek s tímto komentářem
-     i ten úplně dole, který komentář zavírá, a vyplň údaje.
-  ,{
-    id: "muj-projekt",
-    nazev: "Můj projekt",
-    podtitul: "Jedna věta o tom, co projekt dělá.",
-    typ: "Webová aplikace",
-    rok: "2027",
-    odkaz: "projekty/muj-projekt.html",
-    barva: "#5e5ce6",
-    barvaSvetla: "#c7c6ff",
-    hlavni: false
-  }
-  */
 ];

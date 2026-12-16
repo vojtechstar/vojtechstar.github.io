@@ -278,9 +278,8 @@ a:hover { text-decoration: underline; }
 .backlink a { font-size: 21px; }
 
 /* ==========================================================
-   Ilustrace oken aplikace (náhrady za screenshoty)
-   Až budeš mít skutečné screenshoty, vyměň celý <div class="mac">
-   za <img src="../assets/img/…" alt="…">.
+   Ilustrace oken aplikace
+   Okna jsou poskládaná z HTML a zastupují screenshoty.
    ========================================================== */
 
 .mac {

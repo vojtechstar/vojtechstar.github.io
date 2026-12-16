@@ -3,7 +3,7 @@
    1) Vykreslí dlaždice projektů ze seznamu v projekty.js
    2) Animace řízené posouváním stránky (scrollem)
 
-   Jak animace fungují (pro případné úpravy v HTML):
+   Atributy, které animace řídí v HTML:
      data-reveal="up|left|right|scale|mask"
          prvek se objeví, když dojede na obrazovku
      data-stagger=".selektor"
@@ -116,7 +116,7 @@
   /* Aktuální rok v patičce */
   each("[data-rok]", function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* Bez animací tady končíme – stránka je hotová a statická. */
+  /* Bez animací je stránka statická, zbytek se nespouští. */
   if (bezAnimaci) return;
 
   /* ---------- 2a) Rozdělení textu na písmena a slova ---------- */

@@ -87,7 +87,7 @@
   background-size: 100% 100%, 100% 11px, 100% 6px;
   background-repeat: no-repeat;
 }
-/* tužková čára, kam až jsi došel */
+/* tužková čára: dosavadní průběh */
 .metr-cara {
   position: absolute; left: 0; bottom: 5px; height: 2px; width: var(--znacka);
   background: #a8382f; opacity: .8; border-radius: 1px;
