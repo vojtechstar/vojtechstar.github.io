@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>vojtechstar – projekty</title>
-  <meta name="description" content="Portfolio projektů vojtechstar: aplikace pro macOS a další.">
-  <meta name="theme-color" content="#fbfbfd">
+  <meta name="description" content="vojtechstar: projekty, na kterých se učím stavět aplikace a weby.">
+  <meta name="theme-color" content="#f5f4f0">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="vojtechstar">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:title" content="vojtechstar – projekty">
-  <meta property="og:description" content="Portfolio projektů vojtechstar: aplikace pro macOS a weby.">
+  <meta property="og:description" content="Projekty, na kterých se učím stavět aplikace a weby.">
   <meta property="og:url" content="https://vojtechstar.github.io/">
   <meta property="og:image" content="https://vojtechstar.github.io/assets/og/portfolio.png">
   <meta property="og:image:width" content="1200">
@@ -19,8 +19,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/uvod.css">
 </head>
-<body>
+<body class="page-uvod">
   <div class="scrollbar" aria-hidden="true"></div>
 
   <a class="visually-hidden" href="#projekty">Přeskočit na projekty</a>
@@ -38,31 +39,36 @@
   </header>
 
   <main>
-    <section class="intro">
-      <div class="wide" data-scroll="exit">
-        <h1 class="intro-name" data-letters>vojtechstar</h1>
-        <p class="intro-lead" data-reveal="up">Navrhuji a stavím aplikace pro Mac. Tady jsou projekty, na kterých pracuji.</p>
-      </div>
-    </section>
-
-    <section class="projects" id="projekty" aria-labelledby="projekty-nadpis">
+    <section class="uvod">
       <div class="wide">
-        <div class="section-head">
-          <h2 class="section-title" id="projekty-nadpis" data-reveal="mask">Projekty</h2>
-          <p class="section-note" id="projekty-pocet" data-reveal="up"></p>
-        </div>
-        <!-- Dlaždice se vykreslí ze seznamu v assets/projekty.js -->
-        <div class="project-grid" id="projekty-mrizka"></div>
-        <noscript><p>Pro zobrazení projektů zapni JavaScript, nebo přejdi rovnou na <a href="projekty/sprava-domu.html">Správu domů</a>.</p></noscript>
+        <h1 class="uvod-jmeno">vojtechstar</h1>
+        <p class="uvod-text">Studuju informatiku a učím se stavět aplikace a weby. Tady je, na čem zrovna pracuju.</p>
       </div>
     </section>
 
-    <section class="about" id="o-mne" aria-labelledby="o-mne-nadpis">
-      <div class="wide about-grid">
-        <h2 class="section-title" id="o-mne-nadpis" data-reveal="mask">O mně</h2>
-        <div class="about-text" data-words data-scroll="read">
-          <p>Učím se stavět nativní aplikace pro macOS ve SwiftUI. Každý projekt tady začal konkrétním problémem, který jsem chtěl vyřešit lépe než tabulkou.</p>
-          <p>Zajímá mě, aby software působil klidně a samozřejmě, i když pod ním leží spousta pravidel a lhůt.</p>
+    <section class="seznam" id="projekty" aria-labelledby="projekty-nadpis">
+      <div class="wide">
+        <div class="stitek-radek">
+          <h2 class="stitek" id="projekty-nadpis">Projekty</h2>
+          <span class="stitek" id="projekty-pocet"></span>
+        </div>
+        <!-- Řádky se vykreslí ze seznamu v assets/projekty.js -->
+        <div id="projekty-seznam"></div>
+        <noscript>
+          <ul>
+            <li><a href="projekty/sprava-domu.html">Správa domů</a></li>
+            <li><a href="projekty/truhlarstvi.html">Letokruh</a></li>
+          </ul>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="o-mne" id="o-mne" aria-labelledby="o-mne-nadpis">
+      <div class="wide o-mne-mrizka">
+        <h2 class="stitek" id="o-mne-nadpis">O mně</h2>
+        <div class="o-mne-text">
+          <p>Nejvíc mě baví zkoumat, co všechno umí AI a jak se dá použít v praxi.</p>
+          <p>Postupuju po malých krocích, abych se dostal tam, kde budu umět postavit smysluplnou aplikaci.</p>
         </div>
       </div>
     </section>
@@ -74,85 +80,6 @@
       <span>Hostováno na GitHub Pages</span>
     </div>
   </footer>
-
-  <!-- Ilustrace pro dlaždici Správy domů (náhrada za screenshot) -->
-  <template id="nahled-sprava-domu">
-    <div class="mac mac--app" aria-hidden="true">
-          <div class="mac-bar"><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-title">Přehled domu</span></div>
-          <div class="mac-body">
-            <div class="mac-side">
-              <div class="app-house"><i></i><span><b>SVJ Ukázková 12</b><small>16 jednotek</small></span></div>
-              <div class="mac-group">Správa domu</div>
-              <div class="mac-item is-on"><i></i>Přehled domu</div>
-              <div class="mac-item"><i></i>Jednotky a vlastníci</div>
-              <div class="mac-item"><i></i>Revize a prohlídky</div>
-              <div class="mac-item"><i></i>Záruky na opravy</div>
-              <div class="mac-group">Účetní kancelář (původní)</div>
-              <div class="mac-item"><i></i>Přehled</div>
-              <div class="mac-item"><i></i>Tok peněz</div>
-              <div class="mac-item"><i></i>Časostroj</div>
-              <div class="mac-item"><i></i>Vydané faktury</div>
-              <div class="mac-item"><i></i>Náklady</div>
-              <div class="mac-item"><i></i>Klienti</div>
-              <div class="mac-item"><i></i>Import z banky</div>
-              <div class="app-foot"><span>Příkazy</span><kbd>⌘K</kbd></div>
-            </div>
-            <div class="mac-main">
-              <p class="mac-h">SVJ Ukázková 12</p>
-              <p class="mac-sub">Ukázková 12, Brno</p>
-              <div class="kpis">
-                <div class="kpi kpi--blue"><span>Jednotky</span><b>16</b><small>15 bytů</small></div>
-                <div class="kpi kpi--purple"><span>Vlastníci</span><b>17</b><small>aktuální</small></div>
-                <div class="kpi kpi--teal"><span>Plocha</span><b>1&nbsp;120 m²</b><small>součet jednotek</small></div>
-                <div class="kpi kpi--green"><span>Revize po termínu</span><b>0</b><small>žádné otevřené závady</small></div>
-              </div>
-              <div class="app-cols">
-                <div class="app-card app-donut">
-                  <p class="app-card-h">Revize a prohlídky</p>
-                  <div class="donut-wrap"><div class="donut"></div><span class="donut-num"><b>11</b><small>zařízení</small></span></div>
-                  <ul class="legend">
-                    <li><i class="l-bad"></i>Po termínu<b>0</b></li>
-                    <li><i class="l-miss"></i>Chybí záznam<b>1</b></li>
-                    <li><i class="l-warn"></i>Blíží se<b>2</b></li>
-                    <li><i class="l-ok"></i>V pořádku<b>8</b></li>
-                  </ul>
-                </div>
-                <div class="app-card">
-                  <p class="app-card-h">Co je potřeba řešit</p>
-                  <div class="todo"><i class="t-miss"></i><span>Nouzové osvětlení<small>Únikové cesty</small></span><em class="e-miss">bez záznamu</em></div>
-                  <div class="todo"><i class="t-warn"></i><span>Hasicí přístroje (6 ks)<small>Chodby 1.–5. NP</small></span><em>15. 12. 2026</em></div>
-                  <div class="todo"><i class="t-warn"></i><span>Hromosvod<small>Střecha</small></span><em>20. 12. 2026</em></div>
-                  <div class="todo"><i class="t-ok"></i><span>Výtah, odborná prohlídka<small>Hlavní schodiště</small></span><em>25. 2. 2027</em></div>
-                  <div class="todo"><i class="t-ok"></i><span>Domovní plynovod, kontrola<small>Stoupačky</small></span><em>25. 4. 2027</em></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-  </template>
-
-  <!-- Ilustrace pro dlaždici Letokruhu: průřez kmenem a židle -->
-  <template id="nahled-letokruh">
-    <svg class="nahled-letokruh" viewBox="0 0 420 260" width="420" style="max-width:100%;height:auto" aria-hidden="true">
-      <g fill="none" stroke-width="3">
-        <circle cx="140" cy="150" r="104" fill="#5a3b24" stroke="none"/>
-        <circle cx="140" cy="150" r="96" fill="#e3b37c" stroke="none"/>
-        <circle cx="140" cy="150" r="84" stroke="#b97b46"/>
-        <circle cx="140" cy="150" r="70" stroke="#c98b52"/>
-        <circle cx="140" cy="150" r="57" stroke="#b97b46"/>
-        <circle cx="140" cy="150" r="44" stroke="#c98b52"/>
-        <circle cx="140" cy="150" r="31" stroke="#b97b46"/>
-        <circle cx="140" cy="150" r="18" stroke="#c98b52"/>
-        <circle cx="140" cy="150" r="5" fill="#8a5a33" stroke="none"/>
-      </g>
-      <g stroke="#8a5a33" stroke-width="9" stroke-linecap="round" fill="none">
-        <path d="M300 40 L300 250"/>
-        <path d="M372 132 L372 250"/>
-        <path d="M300 130 L388 130"/>
-        <path d="M300 62 L346 62 M300 92 L346 92"/>
-      </g>
-    </svg>
-  </template>
 
   <script src="assets/projekty.js"></script>
   <script src="assets/main.js"></script>

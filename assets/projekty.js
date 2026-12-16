@@ -1,7 +1,6 @@
 /* ==========================================================
    SEZNAM PROJEKTŮ
    Projekty zobrazené na úvodní stránce, v tomto pořadí.
-   První projekt s "hlavni: true" dostane velkou dlaždici.
 
    Pole projektu:
      id        – krátký název bez mezer a diakritiky
@@ -12,10 +11,8 @@
      odkaz     – stránka projektu (např. "projekty/muj-projekt.html")
      barva     – hlavní barva projektu (hex)
      barvaSvetla – světlejší odstín téže barvy (hex)
-     hlavni    – true = velká dlaždice přes celou šířku
-     obrazek   – (nepovinné) cesta k obrázku náhledu, např. "assets/img/muj.png"
-     nahled    – (nepovinné) id šablony ilustrace v index.html
-   Bez obrazku i nahledu se zobrazí obecný náhled okna.
+     obrazek   – náhled v poměru 16 : 10 (PNG nebo JPG), např. "assets/nahledy/muj.jpg"
+   Bez obrazku se zobrazí barevná plocha s prvním písmenem názvu.
    ========================================================== */
 
 window.PROJEKTY = [
@@ -28,8 +25,7 @@ window.PROJEKTY = [
     odkaz: "projekty/sprava-domu.html",
     barva: "#2f9e78",
     barvaSvetla: "#a6e3cb",
-    hlavni: true,
-    nahled: "nahled-sprava-domu"
+    obrazek: "assets/nahledy/sprava-domu.png"
   },
   {
     id: "letokruh",
@@ -40,7 +36,6 @@ window.PROJEKTY = [
     odkaz: "projekty/truhlarstvi.html",
     barva: "#c8874a",
     barvaSvetla: "#f0c99a",
-    hlavni: false,
-    nahled: "nahled-letokruh"
+    obrazek: "assets/nahledy/letokruh.jpg"
   }
 ];

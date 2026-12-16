@@ -1,6 +1,6 @@
 /* ==========================================================
    Chování webu
-   1) Vykreslí dlaždice projektů ze seznamu v projekty.js
+   1) Vykreslí seznam projektů z projekty.js
    2) Animace řízené posouváním stránky (scrollem)
 
    Atributy, které animace řídí v HTML:
@@ -32,7 +32,7 @@
     for (var i = 0; i < list.length; i++) fn(list[i], i);
   }
 
-  /* ---------- 1) Dlaždice projektů ---------- */
+  /* ---------- 1) Seznam projektů ---------- */
 
   function escapeHtml(text) {
     return String(text == null ? "" : text)
@@ -40,77 +40,42 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function obecnyNahled() {
-    return (
-      '<div class="mac generic-art" aria-hidden="true">' +
-        '<div class="mac-bar"><span class="mac-dot"></span><span class="mac-dot"></span><span class="mac-dot"></span></div>' +
-        '<div class="mac-body"><div class="mac-side"></div>' +
-          '<div class="mac-main"><div class="ga-line ga-line--acc"></div><div class="ga-line"></div>' +
-          '<div class="ga-line" style="width:70%"></div><div class="ga-blocks"><i></i><i></i><i></i></div></div>' +
-        "</div>" +
-      "</div>"
-    );
-  }
-
   function nahled(projekt) {
     if (projekt.obrazek) {
       return '<img src="' + escapeHtml(projekt.obrazek) + '" alt="" loading="lazy">';
     }
-    if (projekt.nahled) {
-      var sablona = document.getElementById(projekt.nahled);
-      if (sablona) return sablona.innerHTML;
-    }
-    return obecnyNahled();
+    // Bez obrázku: barevná plocha s počátečním písmenem názvu
+    return '<span class="projekt-pismeno">' + escapeHtml(String(projekt.nazev || "?").charAt(0)) + "</span>";
   }
 
-  function dlazdice(projekt) {
+  function radek(projekt, poradi) {
     var a = document.createElement("a");
-    a.className = "tile" + (projekt.hlavni ? " tile--featured" : "");
+    a.className = "projekt";
     a.href = projekt.odkaz || "#";
-    a.setAttribute("data-scroll", "enter");
+    a.setAttribute("data-reveal", "up");
     if (projekt.barva) a.style.setProperty("--acc", projekt.barva);
     if (projekt.barvaSvetla) a.style.setProperty("--acc-soft", projekt.barvaSvetla);
 
-    var popisek = [projekt.typ, projekt.rok].filter(Boolean).join(", ");
+    var cislo = String(poradi + 1).padStart(2, "0");
+    var popisek = [projekt.typ, projekt.rok].filter(Boolean).join(" · ");
 
     a.innerHTML =
-      '<p class="tile-year">' + escapeHtml(popisek) + "</p>" +
-      '<h3 class="tile-title">' + escapeHtml(projekt.nazev) + "</h3>" +
-      '<p class="tile-sub">' + escapeHtml(projekt.podtitul) + "</p>" +
-      '<p class="tile-cta"><span>Zobrazit projekt</span></p>' +
-      '<div class="tile-art">' + nahled(projekt) + "</div>";
+      '<span class="projekt-cislo">' + cislo + "</span>" +
+      '<span class="projekt-text">' +
+        '<span class="projekt-meta">' + escapeHtml(popisek) + "</span>" +
+        '<span class="projekt-nazev">' + escapeHtml(projekt.nazev) + "</span>" +
+        '<span class="projekt-popis">' + escapeHtml(projekt.podtitul) + "</span>" +
+      "</span>" +
+      '<span class="projekt-obrazek">' + nahled(projekt) + "</span>";
     return a;
   }
 
-  function prazdnaDlazdice() {
-    var div = document.createElement("div");
-    div.className = "tile tile--empty";
-    div.setAttribute("data-reveal", "up");
-    div.innerHTML =
-      '<h3 class="tile-title">Další projekt se připravuje</h3>' +
-      "<p>Až bude hotový, objeví se tady.</p>";
-    return div;
-  }
-
-  var mrizka = document.getElementById("projekty-mrizka");
-  if (mrizka && Array.isArray(window.PROJEKTY)) {
-    window.PROJEKTY.forEach(function (p) { mrizka.appendChild(dlazdice(p)); });
-
-    // Malé dlaždice jsou po dvou vedle sebe. Když je jich lichý počet
-    // (nebo žádná), doplní místo pro další, ať v řadě nezůstane díra.
-    var mensich = window.PROJEKTY.filter(function (p) { return !p.hlavni; }).length;
-    if (mensich % 2 === 1 || mensich === 0) {
-      var prazdna = prazdnaDlazdice();
-      // Bez menších projektů se roztáhne přes celou šířku.
-      if (mensich === 0) prazdna.classList.add("tile--wide");
-      mrizka.appendChild(prazdna);
-    }
+  var seznam = document.getElementById("projekty-seznam");
+  if (seznam && Array.isArray(window.PROJEKTY)) {
+    window.PROJEKTY.forEach(function (p, i) { seznam.appendChild(radek(p, i)); });
 
     var pocet = document.getElementById("projekty-pocet");
-    if (pocet) {
-      var n = window.PROJEKTY.length;
-      pocet.textContent = n === 1 ? "1 projekt" : (n < 5 ? n + " projekty" : n + " projektů");
-    }
+    if (pocet) pocet.textContent = String(window.PROJEKTY.length);
   }
 
   /* Aktuální rok v patičce */

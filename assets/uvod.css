@@ -1,0 +1,94 @@
+/* ==========================================================
+   ÚVODNÍ STRÁNKA (index.html)
+   Jednoduchý vzhled: přezdívka, krátký text a seznam projektů.
+   Společný základ (navigace, patička, animace) je v styles.css.
+   ========================================================== */
+
+.page-uvod {
+  --papir: #f5f4f0;
+  --inkoust: #1b1b1a;
+  --seda: #6b6a66;
+  --cara: #dad8d1;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--papir);
+  color: var(--inkoust);
+}
+.page-uvod .nav { background: rgba(245, 244, 240, 0.85); border-bottom-color: var(--cara); }
+.page-uvod .footer { border-top-color: var(--cara); color: var(--seda); }
+
+/* ---------- Úvod ---------- */
+
+.uvod { padding: 128px 0 88px; }
+.uvod-jmeno {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 64px); line-height: 1; font-weight: 650; letter-spacing: -0.035em;
+}
+.uvod-text {
+  margin: 20px 0 0; max-width: 32ch;
+  font-size: clamp(20px, 2.3vw, 26px); line-height: 1.35; letter-spacing: -0.015em; color: var(--seda);
+}
+
+/* ---------- Štítky sekcí ---------- */
+
+.stitek {
+  margin: 0; font-family: var(--mono); font-size: 13px; font-weight: 400;
+  letter-spacing: 0; color: var(--seda);
+}
+.stitek-radek {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid var(--inkoust); padding-top: 12px;
+}
+
+/* ---------- Seznam projektů ---------- */
+
+.seznam { padding-bottom: 96px; }
+.projekt {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(220px, 400px); gap: 32px; align-items: center;
+  padding: 32px 0; border-bottom: 1px solid var(--cara);
+  color: inherit; text-decoration: none;
+}
+.projekt:hover { text-decoration: none; }
+.projekt-cislo { align-self: start; padding-top: 6px; font-family: var(--mono); font-size: 13px; color: var(--seda); }
+.projekt-text { display: flex; flex-direction: column; gap: 6px; }
+.projekt-meta { font-family: var(--mono); font-size: 13px; color: var(--seda); }
+.projekt-nazev { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; font-weight: 650; letter-spacing: -0.03em; }
+.projekt-nazev::after {
+  content: "→"; display: inline-block; margin-left: 10px; font-weight: 400;
+  opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s;
+}
+.projekt:hover .projekt-nazev::after, .projekt:focus-visible .projekt-nazev::after { opacity: 1; transform: none; }
+.projekt-popis { max-width: 40ch; font-size: 17px; line-height: 1.4; color: var(--seda); }
+
+.projekt-obrazek {
+  display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px;
+  background: var(--acc-soft, #e5e3dc);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.projekt-obrazek img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.projekt:hover .projekt-obrazek img { transform: scale(1.03); }
+.projekt-pismeno {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  font-size: 72px; font-weight: 650; color: var(--acc, var(--inkoust));
+}
+
+/* ---------- O mně ---------- */
+
+.o-mne { padding-bottom: 120px; }
+.o-mne-mrizka {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 32px;
+  border-top: 1px solid var(--inkoust); padding-top: 12px;
+}
+.o-mne-text p { margin: 0 0 0.8em; max-width: 46ch; font-size: 21px; line-height: 1.45; letter-spacing: -0.01em; }
+.o-mne-text p:last-child { margin-bottom: 0; }
+
+/* ---------- Menší obrazovky ---------- */
+
+@media (max-width: 800px) {
+  .projekt { grid-template-columns: 40px minmax(0, 1fr); gap: 16px 12px; }
+  .projekt-obrazek { grid-column: 2; }
+  .o-mne-mrizka { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 640px) {
+  .uvod { padding: 88px 0 56px; }
+  .o-mne-text p { font-size: 19px; }
+}
