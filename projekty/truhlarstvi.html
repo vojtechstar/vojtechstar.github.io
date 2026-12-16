@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letokruh – vojtechstar</title>
+  <meta name="description" content="Letokruh: koncept webu pro truhlářskou dílnu. Posouváním stránky sleduješ cestu dřeva od stromu až k hotové židli.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/truhlarstvi.css">
+  <!-- Barva tohoto projektu (barva dubového dřeva) -->
+  <style>:root { --acc: #c8874a; --acc-soft: #f0c99a; }</style>
+</head>
+<body class="page-dark">
+  <div class="scrollbar" aria-hidden="true"></div>
+
+  <a class="visually-hidden" href="#cesta">Přeskočit na cestu dřeva</a>
+
+  <header class="nav nav--dark">
+    <div class="wide">
+      <a class="nav-brand" href="../">vojtechstar</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-links">
+          <li><a href="../#projekty">Projekty</a></li>
+          <li><a href="../#o-mne">O mně</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="subnav">
+    <div class="wide">
+      <span class="subnav-title">Letokruh</span>
+      <ul class="subnav-links">
+        <li><a href="#cesta">Cesta dřeva</a></li>
+        <li><a href="#dilna">Dílna</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= Úvod ================= -->
+    <section class="hero hero--letokruh">
+      <div class="wrap" data-scroll="exit">
+        <p class="hero-kicker" data-reveal="up">Koncept webu pro truhlářskou dílnu</p>
+        <h1 class="hero-title" data-letters>Letokruh</h1>
+        <p class="hero-lead" data-reveal="up" style="--d:650ms">Od stromu v lese po židli u stolu. <strong>Posouvej stránkou a sleduj, jak vzniká.</strong></p>
+        <p class="scroll-hint" data-reveal="up" style="--d:900ms" aria-hidden="true"><span>Posouvej</span><i></i></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CESTA DŘEVA
+         Sekce se přišpendlí na obrazovku a main.js jí při posouvání
+         nastavuje --p od 0 do 1. Z toho si truhlarstvi.css spočítá
+         průběh jednotlivých scén (--s1, --s2, …).
+         Bez animací se scény ukážou pod sebou v konečném stavu.
+         ========================================================= -->
+    <section class="cesta" id="cesta" data-scroll="pin" aria-label="Cesta dřeva od stromu k židli">
+      <div class="cesta-sticky">
+        <ol class="etapy wide" aria-label="Etapy">
+          <li class="etapa etapa--1">Les</li>
+          <li class="etapa etapa--2">Pila</li>
+          <li class="etapa etapa--brzy">Sušení</li>
+          <li class="etapa etapa--brzy">Dílna</li>
+          <li class="etapa etapa--brzy">Spojování</li>
+          <li class="etapa etapa--brzy">Povrch</li>
+          <li class="etapa etapa--brzy">Židle</li>
+        </ol>
+
+        <div class="cesta-ram">
+          <div class="cesta-prubeh" aria-hidden="true"><span></span></div>
+
+          <!-- ---------- Scéna 1: Les ---------- -->
+          <figure class="scena scena--les">
+            <svg viewBox="0 0 1200 675" role="img" aria-label="Ilustrace: v lese stojí dub, dřevorubec do kmene vyřízne klín a strom padá k zemi.">
+              <defs>
+                <linearGradient id="les-nebe" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#120f0c"/>
+                  <stop offset="1" stop-color="#2e2218"/>
+                </linearGradient>
+                <radialGradient id="les-mesic">
+                  <stop offset="0" stop-color="#f5d9a6" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#f5d9a6" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- obloha a zem jsou širší než obrázek, aby na úzkém displeji nevznikly okraje -->
+              <rect x="-1200" y="-800" width="3600" height="2400" fill="url(#les-nebe)"/>
+              <circle cx="930" cy="150" r="170" fill="url(#les-mesic)"/>
+              <circle cx="930" cy="150" r="42" fill="#f3d9a8" opacity=".85"/>
+
+              <!-- vzdálený les (při posunu se pomalu posouvá = hloubka) -->
+              <g class="les-zadni">
+                <path d="M-600 480 Q -300 420 0 470 T 400 455 T 800 445 T 1200 440 T 1800 450 V 700 H -600 Z" fill="#1b1611"/>
+                <g fill="#1c3024">
+                  <path d="M70 500 L120 330 L170 500 Z"/>
+                  <path d="M150 505 L190 380 L230 505 Z"/>
+                  <path d="M250 500 L300 300 L350 500 Z"/>
+                  <path d="M860 500 L905 350 L950 500 Z"/>
+                  <path d="M1010 505 L1060 320 L1110 505 Z"/>
+                  <path d="M1100 500 L1140 390 L1180 500 Z"/>
+                  <path d="M-80 500 L-30 340 L20 500 Z"/>
+                  <path d="M1200 505 L1250 330 L1300 505 Z"/>
+                </g>
+                <g fill="#244130">
+                  <path d="M20 530 L80 360 L140 530 Z"/>
+                  <path d="M330 530 L380 390 L430 530 Z"/>
+                  <path d="M790 530 L835 400 L880 530 Z"/>
+                  <path d="M1120 530 L1175 370 L1230 530 Z"/>
+                </g>
+              </g>
+
+              <!-- zem -->
+              <rect x="-1200" y="556" width="3600" height="900" fill="#2a2017"/>
+              <path d="M-1200 556 H 2400" stroke="#3a2c1f" stroke-width="4"/>
+
+              <!-- pařez (zůstane stát) -->
+              <rect x="580" y="534" width="40" height="24" fill="#6b4a2f"/>
+              <ellipse cx="600" cy="534" rx="20" ry="4" fill="#c79a66"/>
+
+              <!-- strom: celý se otáčí kolem pravého spodního rohu kmene -->
+              <g class="strom">
+                <path d="M582 534 L588 330 L612 330 L618 534 Z" fill="#6b4a2f"/>
+                <path d="M590 340 L560 270 M610 345 L650 270 M600 330 L600 250" stroke="#5a3d26" stroke-width="9" stroke-linecap="round"/>
+                <g fill="#355e3f">
+                  <circle cx="600" cy="245" r="92"/>
+                  <circle cx="528" cy="292" r="68"/>
+                  <circle cx="674" cy="292" r="70"/>
+                  <circle cx="600" cy="320" r="70"/>
+                  <circle cx="555" cy="200" r="58"/>
+                  <circle cx="648" cy="198" r="60"/>
+                </g>
+                <g fill="#4a7a52">
+                  <circle cx="575" cy="215" r="44"/>
+                  <circle cx="520" cy="280" r="34"/>
+                  <circle cx="630" cy="250" r="38"/>
+                </g>
+                <!-- klín vyříznutý do kmene na straně pádu -->
+                <path class="klin" d="M618 506 L618 534 L596 520 Z" fill="#1f1812"/>
+              </g>
+
+              <!-- prach po dopadu -->
+              <g class="prach" fill="#6b5844">
+                <ellipse cx="760" cy="556" rx="70" ry="16"/>
+                <ellipse cx="880" cy="552" rx="90" ry="20"/>
+                <ellipse cx="990" cy="556" rx="60" ry="14"/>
+              </g>
+            </svg>
+            <figcaption class="popis">
+              <p class="popis-k">01 · Les</p>
+              <h2 class="popis-h">Dub roste sto dvacet let.</h2>
+              <p class="popis-t">Kácí se jen zralé stromy. Dřevorubec vyřízne klín na straně, kam má strom padnout.</p>
+            </figcaption>
+          </figure>
+
+          <!-- ---------- Scéna 2: Pila ---------- -->
+          <figure class="scena scena--pila">
+            <svg viewBox="0 0 1200 675" role="img" aria-label="Ilustrace: kmen projede rámovou pilou, rozřeže se na pět fošen a ty se od sebe oddělí. V rohu je průřez kmenem s letokruhy.">
+              <defs>
+                <linearGradient id="pila-bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#17130f"/>
+                  <stop offset="1" stop-color="#261d15"/>
+                </linearGradient>
+                <linearGradient id="pila-drevo" gradientUnits="userSpaceOnUse" x1="0" y1="413" x2="0" y2="563">
+                  <stop offset="0" stop-color="#c58d55"/>
+                  <stop offset=".5" stop-color="#d9a46b"/>
+                  <stop offset="1" stop-color="#b07a47"/>
+                </linearGradient>
+              </defs>
+
+              <rect x="-1200" y="-800" width="3600" height="2400" fill="url(#pila-bg)"/>
+              <!-- světlo nad pilou -->
+              <path d="M600 0 L720 0 L900 560 L420 560 Z" fill="#f0c99a" opacity=".05"/>
+
+              <!-- podlaha a dopravník -->
+              <rect x="-1200" y="590" width="3600" height="900" fill="#1e1712"/>
+              <path d="M-1200 563 H 2400" stroke="#4a3a2b" stroke-width="3"/>
+              <g class="valecky" fill="#3a2e24" stroke="#6b5847" stroke-width="2">
+                <g class="valec"><circle cx="-60" cy="576" r="12"/><path d="M-72 576 H-48"/></g>
+                <g class="valec"><circle cx="40" cy="576" r="12"/><path d="M28 576 H52"/></g>
+                <g class="valec"><circle cx="140" cy="576" r="12"/><path d="M128 576 H152"/></g>
+                <g class="valec"><circle cx="240" cy="576" r="12"/><path d="M228 576 H252"/></g>
+                <g class="valec"><circle cx="340" cy="576" r="12"/><path d="M328 576 H352"/></g>
+                <g class="valec"><circle cx="440" cy="576" r="12"/><path d="M428 576 H452"/></g>
+                <g class="valec"><circle cx="540" cy="576" r="12"/><path d="M528 576 H552"/></g>
+                <g class="valec"><circle cx="780" cy="576" r="12"/><path d="M768 576 H792"/></g>
+                <g class="valec"><circle cx="880" cy="576" r="12"/><path d="M868 576 H892"/></g>
+                <g class="valec"><circle cx="980" cy="576" r="12"/><path d="M968 576 H992"/></g>
+                <g class="valec"><circle cx="1080" cy="576" r="12"/><path d="M1068 576 H1092"/></g>
+                <g class="valec"><circle cx="1180" cy="576" r="12"/><path d="M1168 576 H1192"/></g>
+                <g class="valec"><circle cx="1280" cy="576" r="12"/><path d="M1268 576 H1292"/></g>
+              </g>
+
+              <!-- zadní sloupek pily -->
+              <rect x="626" y="300" width="14" height="290" rx="3" fill="#4b4b50"/>
+
+              <!-- kmen: 5 fošen nad sebou; jede zleva doprava -->
+              <g class="kmen">
+                <g class="fosna" style="--i:0">
+                  <rect x="0" y="413" width="460" height="30" rx="4" fill="url(#pila-drevo)"/>
+                  <rect x="0" y="413" width="460" height="8" rx="4" fill="#5a3b24"/>
+                  <rect x="0" y="413" width="12" height="30" fill="#e8c08e"/>
+                </g>
+                <g class="fosna" style="--i:1">
+                  <rect x="0" y="443" width="460" height="30" fill="url(#pila-drevo)"/>
+                  <rect x="0" y="443" width="12" height="30" fill="#e8c08e"/>
+                </g>
+                <g class="fosna" style="--i:2">
+                  <rect x="0" y="473" width="460" height="30" fill="url(#pila-drevo)"/>
+                  <rect x="0" y="473" width="12" height="30" fill="#ecc797"/>
+                  <circle cx="6" cy="488" r="3" fill="#8a5a33"/>
+                </g>
+                <g class="fosna" style="--i:3">
+                  <rect x="0" y="503" width="460" height="30" fill="url(#pila-drevo)"/>
+                  <rect x="0" y="503" width="12" height="30" fill="#e8c08e"/>
+                </g>
+                <g class="fosna" style="--i:4">
+                  <rect x="0" y="533" width="460" height="30" rx="4" fill="url(#pila-drevo)"/>
+                  <rect x="0" y="555" width="460" height="8" rx="4" fill="#5a3b24"/>
+                  <rect x="0" y="533" width="12" height="30" fill="#e8c08e"/>
+                </g>
+                <!-- řezy: rostou od pily k pravému konci kmene -->
+                <g class="rezy" fill="#ffe3bd">
+                  <rect x="0" y="442" width="460" height="2"/>
+                  <rect x="0" y="472" width="460" height="2"/>
+                  <rect x="0" y="502" width="460" height="2"/>
+                  <rect x="0" y="532" width="460" height="2"/>
+                </g>
+              </g>
+
+              <!-- listy pily (kmitají nahoru a dolů) -->
+              <g class="listy" stroke="#d8dde3" stroke-width="2">
+                <path d="M628 443 H688"/>
+                <path d="M628 473 H688"/>
+                <path d="M628 503 H688"/>
+                <path d="M628 533 H688"/>
+              </g>
+
+              <!-- přední sloupek a horní trám pily -->
+              <rect x="676" y="300" width="14" height="290" rx="3" fill="#5d5d63"/>
+              <rect x="610" y="288" width="96" height="26" rx="6" fill="#6e6e75"/>
+              <rect x="636" y="250" width="44" height="40" rx="4" fill="#58585e"/>
+
+              <!-- piliny -->
+              <g class="piliny" fill="#f0c99a">
+                <circle class="pilina" cx="700" cy="440" r="3" style="--d:0s"/>
+                <circle class="pilina" cx="700" cy="470" r="2.5" style="--d:.15s"/>
+                <circle class="pilina" cx="700" cy="500" r="3" style="--d:.3s"/>
+                <circle class="pilina" cx="700" cy="530" r="2" style="--d:.45s"/>
+                <circle class="pilina" cx="700" cy="455" r="2" style="--d:.6s"/>
+                <circle class="pilina" cx="700" cy="515" r="2.5" style="--d:.75s"/>
+              </g>
+
+              <!-- průřez kmenem s letokruhy -->
+              <g class="prurez">
+                <rect x="56" y="56" width="268" height="300" rx="22" fill="#000" opacity=".35"/>
+                <text x="80" y="92" fill="#f5f5f7" font-size="17" font-weight="600" font-family="-apple-system, Helvetica, Arial, sans-serif">Průřez kmenem</text>
+                <circle cx="190" cy="215" r="104" fill="#5a3b24"/>
+                <circle cx="190" cy="215" r="96" fill="#d9a46b"/>
+                <g class="kruhy" fill="none" stroke-width="2.5">
+                  <circle cx="190" cy="215" r="8"  pathLength="1" style="--r:0"  stroke="#a86b3a"/>
+                  <circle cx="190" cy="215" r="16" pathLength="1" style="--r:1"  stroke="#b97b46"/>
+                  <circle cx="190" cy="215" r="24" pathLength="1" style="--r:2"  stroke="#a86b3a"/>
+                  <circle cx="190" cy="215" r="32" pathLength="1" style="--r:3"  stroke="#b97b46"/>
+                  <circle cx="190" cy="215" r="40" pathLength="1" style="--r:4"  stroke="#a86b3a"/>
+                  <circle cx="190" cy="215" r="48" pathLength="1" style="--r:5"  stroke="#b97b46"/>
+                  <circle cx="190" cy="215" r="56" pathLength="1" style="--r:6"  stroke="#a86b3a"/>
+                  <circle cx="190" cy="215" r="64" pathLength="1" style="--r:7"  stroke="#b97b46"/>
+                  <circle cx="190" cy="215" r="72" pathLength="1" style="--r:8"  stroke="#a86b3a"/>
+                  <circle cx="190" cy="215" r="80" pathLength="1" style="--r:9"  stroke="#b97b46"/>
+                  <circle cx="190" cy="215" r="88" pathLength="1" style="--r:10" stroke="#a86b3a"/>
+                </g>
+                <circle cx="190" cy="215" r="3" fill="#6b4a2f"/>
+                <!-- kudy vedou řezy -->
+                <g class="prurez-rezy" stroke="#fff3df" stroke-width="2" stroke-dasharray="6 5">
+                  <path d="M96 170 H284"/>
+                  <path d="M87 200 H293"/>
+                  <path d="M87 230 H293"/>
+                  <path d="M96 260 H284"/>
+                </g>
+                <text x="80" y="342" fill="#a1a1a6" font-size="14" font-family="-apple-system, Helvetica, Arial, sans-serif">Každý kroužek je jeden rok růstu.</text>
+              </g>
+            </svg>
+            <figcaption class="popis">
+              <p class="popis-k">02 · Pila</p>
+              <h2 class="popis-h">Z kmene je pět fošen.</h2>
+              <p class="popis-t">Rámová pila má několik listů vedle sebe, takže kmen rozřeže najednou. Na řezu jsou vidět letokruhy.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Dílna ================= -->
+    <section class="facts" id="dilna" aria-label="O dílně">
+      <div class="wide">
+        <h2 class="section-title dilna-title" data-reveal="mask">Dílna Letokruh</h2>
+      </div>
+      <div class="wide facts-grid" data-stagger=".fact">
+        <div class="fact" data-reveal="up">
+          <h3>Jen masivní dřevo</h3>
+          <p>Dub, jasan a buk. Žádná dýha ani lepené desky.</p>
+        </div>
+        <div class="fact" data-reveal="up">
+          <h3>Spoje bez šroubů</h3>
+          <p>Čep a dlab drží židli pohromadě celé desítky let.</p>
+        </div>
+        <div class="fact" data-reveal="up">
+          <h3>Olej a vosk</h3>
+          <p>Povrch, který dřevo nechá dýchat a jde snadno obnovit.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="note note--dark">
+      <div class="wrap">
+        <p>Letokruh je smyšlená dílna. Tahle stránka je koncept webu a všechny obrázky jsou ilustrace nakreslené kódem.</p>
+      </div>
+    </div>
+
+    <div class="backlink backlink--dark"><a href="../#projekty">Zpět na všechny projekty</a></div>
+  </main>
+
+  <footer class="footer footer--dark">
+    <div class="wide">
+      <span>© <span data-rok>2026</span> vojtechstar</span>
+      <span>Hostováno na GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

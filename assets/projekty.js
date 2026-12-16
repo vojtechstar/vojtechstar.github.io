@@ -30,6 +30,18 @@ window.PROJEKTY = [
     barvaSvetla: "#a6e3cb",
     hlavni: true,
     nahled: "nahled-sprava-domu"
+  },
+  {
+    id: "letokruh",
+    nazev: "Letokruh",
+    podtitul: "Koncept webu pro truhlářskou dílnu. Cesta dřeva od stromu k židli.",
+    typ: "Web, koncept",
+    rok: "2026",
+    odkaz: "projekty/truhlarstvi.html",
+    barva: "#c8874a",
+    barvaSvetla: "#f0c99a",
+    hlavni: false,
+    nahled: "nahled-letokruh"
   }
 
   /* Vzor dalšího projektu: smaž řádek s tímto komentářem

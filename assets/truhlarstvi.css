@@ -1,0 +1,207 @@
+/* ==========================================================
+   LETOKRUH – styly jen pro stránku projekty/truhlarstvi.html
+   Společný vzhled webu je v styles.css, tady je jen to navíc.
+
+   Jak funguje „cesta dřeva“:
+     main.js nastavuje sekci .cesta proměnnou --p (0 až 1)
+     podle toho, jak daleko je posunutá. Tady se z ní počítají
+     průběhy scén:
+       --s1  průběh scény Les   (0 až 1)
+       --s2  průběh scény Pila  (0 až 1)
+       --x   přechod mezi scénami (0 = Les, 1 = Pila)
+     Každá scéna si z „svého“ čísla odvodí pohyb jednotlivých
+     částí obrázku (pád stromu, jízdu kmene, řezy…).
+   ========================================================== */
+
+/* ---------- Úvod ---------- */
+
+.hero--letokruh { padding-bottom: 120px; }
+.hero--letokruh .hero-title { letter-spacing: -0.045em; }
+.scroll-hint {
+  margin: 56px 0 0; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: var(--night-muted); font-size: 13px; letter-spacing: 0.02em;
+}
+.scroll-hint i {
+  width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 12px; position: relative;
+}
+.scroll-hint i::after {
+  content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px;
+  border-radius: 2px; background: var(--acc-soft);
+}
+.anim .scroll-hint i::after { animation: kolecko 1.8s var(--ease) infinite; }
+@keyframes kolecko {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ---------- Cesta dřeva: základ (bez animací) ----------
+   Scény jsou pod sebou a ukazují konečný stav. */
+
+.cesta {
+  --s1: 1; --s2: 1; --x: 1;
+  background: var(--night);
+  padding: 40px 0 80px;
+}
+.etapy {
+  list-style: none; margin: 0 auto 28px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 8px 22px;
+  font-size: 14px; font-weight: 600; color: #f5f5f7;
+}
+.etapa { display: flex; align-items: center; gap: 8px; }
+.etapa::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc);
+}
+.etapa--brzy { color: #6e6e73; }
+.etapa--brzy::before { background: #3a3a3c; }
+.etapa--brzy::after { content: "brzy"; font-size: 11px; font-weight: 500; color: #6e6e73; }
+
+.cesta-ram { width: min(100% - 32px, 1200px); margin-inline: auto; display: grid; gap: 56px; }
+.cesta-prubeh { display: none; }
+
+.scena { margin: 0; }
+.scena svg {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius-lg);
+  background: #17130f;
+}
+.popis { padding: 22px 4px 0; max-width: 46ch; }
+.popis-k { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--acc-soft); letter-spacing: 0; }
+.popis-h { margin: 0; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; }
+.popis-t { margin: 10px 0 0; font-size: 17px; color: var(--night-muted); }
+
+/* ---------- Pohyb v obrázcích ----------
+   Všechny výpočty používají --s1 / --s2. Bez animací jsou rovny 1,
+   takže obrázek ukáže konec scény (strom leží, fošny jsou rozřezané). */
+
+/* Scéna 1: Les */
+.scena--les {
+  --klin: clamp(0, calc(var(--s1) / 0.3), 1);            /* klín se vyřezává */
+  --pad:  clamp(0, calc((var(--s1) - 0.3) / 0.58), 1);   /* strom padá */
+  --dopad: clamp(0, calc((var(--s1) - 0.86) / 0.14), 1); /* prach po dopadu */
+}
+.scena--les svg * { transform-box: view-box; }
+.strom {
+  transform-origin: 618px 534px;
+  /* pád zrychluje: čtverec průběhu (jako skutečný pád) */
+  transform: rotate(calc(var(--pad) * var(--pad) * 86deg));
+}
+.klin { transform-origin: 618px 520px; transform: scaleX(var(--klin)); }
+.les-zadni { transform: translateX(calc(var(--s1) * -36px)); }
+.prach {
+  opacity: calc(var(--dopad) * (1 - var(--dopad)) * 2.2);
+  transform-origin: 880px 556px;
+  transform: scale(calc(0.6 + var(--dopad) * 0.6), calc(0.4 + var(--dopad) * 1.4));
+}
+
+/* Scéna 2: Pila */
+.scena--pila {
+  --jizda: clamp(0, calc(var(--s2) / 0.66), 1);                 /* kmen jede pilou */
+  --tx: calc(-500 + var(--jizda) * 1180);                       /* posun kmene (v bodech obrázku) */
+  --rez: clamp(0, calc((var(--tx) - 200) / 460), 1);              /* kolik kmene už je rozřezané */
+  --piliny: clamp(0, calc(min(var(--rez), 1 - var(--rez)) * 30), 1); /* piliny jen během řezání */
+  --rozpad: clamp(0, calc((var(--s2) - 0.72) / 0.28), 1);        /* fošny se rozestoupí */
+  --kruhy: clamp(0, calc(var(--s2) / 0.45), 1);                  /* letokruhy se kreslí */
+}
+.kmen { transform: translateX(calc(var(--tx) * 1px)); }
+.fosna {
+  transform: translate(
+    calc(var(--rozpad) * var(--i) * 8px),
+    calc(var(--rozpad) * (var(--i) - 4) * 22px)
+  );
+}
+.rezy rect { transform-box: fill-box; transform-origin: right center; transform: scaleX(var(--rez)); }
+.rezy { opacity: calc(1 - var(--rozpad)); }
+.valec { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--tx) * 1.5deg)); }
+.piliny { opacity: var(--piliny); }
+.kruhy circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, calc(var(--kruhy) * 12 - var(--r)), 1));
+  transform-box: fill-box; transform-origin: center; transform: rotate(-90deg);
+}
+.prurez-rezy { opacity: var(--rez); }
+
+/* ---------- Cesta dřeva: s animacemi ----------
+   Sekce je vysoká a vnitřek se přišpendlí na obrazovku.
+   Scény leží přes sebe a prolínají se. */
+
+.anim .cesta {
+  /* průběh scén z --p celé sekce */
+  --s1: clamp(0, calc(var(--p, 0) / 0.42), 1);
+  --x:  clamp(0, calc((var(--p, 0) - 0.44) / 0.07), 1);
+  --s2: clamp(0, calc((var(--p, 0) - 0.5) / 0.46), 1);
+  height: 560vh; padding: 0;
+}
+.anim .cesta-sticky {
+  position: sticky; top: 0; height: 100vh;
+  padding: 120px 0 24px;
+  display: flex; flex-direction: column;
+}
+.anim .etapy { margin-bottom: 16px; }
+.anim .etapa { transition: color .3s; }
+.anim .etapa--1 { opacity: calc(1 - var(--x) * 0.6); }
+.anim .etapa--2 { opacity: calc(0.4 + var(--x) * 0.6); }
+.anim .etapa--brzy { opacity: 0.6; }
+
+.anim .cesta-ram { position: relative; flex: 1; min-height: 0; display: block; }
+.anim .cesta-prubeh {
+  display: block; position: absolute; left: 24px; right: 24px; top: 14px; z-index: 2;
+  height: 3px; border-radius: 2px; background: rgba(255,255,255,0.12); overflow: hidden;
+}
+.anim .cesta-prubeh span {
+  display: block; height: 100%; background: var(--acc-soft);
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+}
+
+.anim .scena {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: center;
+}
+/* obrázek drží poměr stran; když je obrazovka nízká, zmenší se na výšku */
+.anim .scena svg { flex: 0 1 auto; min-height: 0; width: 100%; height: auto; max-height: 100%; }
+.anim .popis { flex: none; }
+
+/* prolnutí scén */
+.anim .scena--les {
+  opacity: calc(1 - var(--x));
+  transform: scale(calc(1 - var(--x) * 0.04));
+}
+.anim .scena--pila {
+  opacity: var(--x);
+  transform: scale(calc(1.04 - var(--x) * 0.04));
+}
+/* popisky se nepřekrývají: starý zmizí dřív, než se objeví nový */
+.anim .scena--les .popis  { opacity: clamp(0, calc(1 - var(--x) * 2), 1); }
+.anim .scena--pila .popis { opacity: clamp(0, calc(var(--x) * 2 - 1), 1); }
+/* neviditelná scéna nesmí zachytávat myš */
+.anim .scena--les { pointer-events: none; }
+
+/* listy pily kmitají a piliny létají (jen vizuální efekt, běží stále) */
+.anim .listy { animation: listy .16s linear infinite alternate; }
+@keyframes listy { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+.anim .pilina { animation: pilina 0.9s var(--d, 0s) ease-out infinite; }
+@keyframes pilina {
+  from { transform: translate(0, 0); opacity: 1; }
+  to   { transform: translate(70px, 40px); opacity: 0; }
+}
+
+/* ---------- Dílna a patička ---------- */
+
+.dilna-title { margin-bottom: 40px; }
+.note--dark { background: var(--night); color: var(--night-muted); padding-top: 24px; }
+.backlink--dark { background: var(--night); }
+
+/* ---------- Mobil ---------- */
+
+@media (max-width: 640px) {
+  .etapy { gap: 6px 14px; font-size: 12px; }
+  .etapa--brzy::after { display: none; }
+  .anim .cesta-sticky { padding-top: 112px; }
+  .popis-t { font-size: 15px; }
+  .anim .cesta { height: 480vh; }
+}
+
+/* Kdo má zapnuté Omezit pohyb: nic nekmitá */
+@media (prefers-reduced-motion: reduce) {
+  .listy, .pilina, .scroll-hint i::after { animation: none !important; }
+}

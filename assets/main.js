@@ -96,9 +96,10 @@
   if (mrizka && Array.isArray(window.PROJEKTY)) {
     window.PROJEKTY.forEach(function (p) { mrizka.appendChild(dlazdice(p)); });
 
-    // Dokud je projektů málo, doplní místo pro další, ať mřížka nepůsobí prázdně.
+    // Malé dlaždice jsou po dvou vedle sebe. Když je jich lichý počet
+    // (nebo žádná), doplní místo pro další, ať v řadě nezůstane díra.
     var mensich = window.PROJEKTY.filter(function (p) { return !p.hlavni; }).length;
-    if (mensich % 2 === 0) {
+    if (mensich % 2 === 1 || mensich === 0) {
       var prazdna = prazdnaDlazdice();
       // Bez menších projektů se roztáhne přes celou šířku.
       if (mensich === 0) prazdna.classList.add("tile--wide");
