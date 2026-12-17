@@ -37,5 +37,16 @@ window.PROJEKTY = [
     barva: "#c8874a",
     barvaSvetla: "#f0c99a",
     obrazek: "assets/nahledy/letokruh.jpg"
+  },
+  {
+    id: "zidle-3d",
+    nazev: "Židle ve 3D",
+    podtitul: "Židle z Letokruhu jako 3D model. Dá se otočit a rozložit na díly.",
+    typ: "Web, 3D",
+    rok: "2026",
+    odkaz: "projekty/zidle-3d.html",
+    barva: "#b5763c",
+    barvaSvetla: "#f1e8d8",
+    obrazek: "assets/nahledy/zidle-3d.jpg"
   }
 ];

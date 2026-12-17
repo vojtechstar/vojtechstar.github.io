@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Židle ve 3D – Letokruh – vojtechstar</title>
+  <meta name="description" content="Dubová židle z Letokruhu jako 3D model. Otoč si ji a rozlož na díly, uvidíš čepy a dlaby, které ji drží pohromadě.">
+  <meta name="theme-color" content="#f1e8d8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="vojtechstar">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Židle ve 3D – Letokruh">
+  <meta property="og:description" content="Otoč si židli a rozlož ji na díly. Uvidíš čepy a dlaby, které ji drží pohromadě.">
+  <meta property="og:url" content="https://vojtechstar.github.io/projekty/zidle-3d.html">
+  <meta property="og:image" content="https://vojtechstar.github.io/assets/og/zidle-3d.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="3D model dubové židle rozložené na díly">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d1d1f'/%3E%3Ctext x='32' y='44' font-family='-apple-system,Helvetica,Arial' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/truhlarstvi.css">
+  <link rel="stylesheet" href="../assets/zidle-3d.css">
+  <style>:root { --acc: #b5763c; --acc-soft: #d4a56a; }</style>
+</head>
+<body class="page-papir">
+  <div class="scrollbar" aria-hidden="true"></div>
+
+  <a class="visually-hidden" href="#model">Přeskočit na model</a>
+
+  <header class="nav nav--papir">
+    <div class="wide">
+      <a class="nav-brand" href="../">vojtechstar</a>
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-links">
+          <li><a href="../#projekty">Projekty</a></li>
+          <li><a href="../#o-mne">O mně</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="subnav subnav--papir">
+    <div class="wide">
+      <span class="subnav-title">Židle ve 3D</span>
+      <ul class="subnav-links">
+        <li><a href="#model">Model</a></li>
+        <li><a href="#dily">Díly</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero hero--letokruh hero--zidle">
+      <div class="wrap">
+        <p class="hero-kicker" data-reveal="up">Letokruh · 3D model</p>
+        <h1 class="hero-title" data-reveal="up">Židle ve 3D</h1>
+        <p class="hero-lead" data-reveal="up" style="--d:200ms">Otoč si ji myší nebo prstem. Posuvníkem ji rozložíš na díly a uvidíš čepy, které ji drží pohromadě.</p>
+      </div>
+    </section>
+
+    <section class="model" id="model" aria-label="3D model židle">
+      <div class="model-ram">
+        <img class="model-zaloha" src="../assets/nahledy/zidle-3d.jpg" alt="Dubová židle rozložená na díly: nohy, sedák, luby, příčky a opěradlo s čepy na koncích.">
+        <canvas id="zidle-platno" tabindex="0" aria-label="3D model židle. Šipkami vlevo a vpravo ji otočíš."></canvas>
+        <div class="model-popisky" aria-hidden="true"></div>
+        <p class="model-tip" aria-hidden="true">táhni a otáčej</p>
+        <p class="model-zaloha-text">Tenhle prohlížeč neumí 3D grafiku (WebGL), proto je tu jen obrázek.</p>
+      </div>
+      <div class="model-ovladani wide">
+        <label for="rozlozeni">složená</label>
+        <input type="range" id="rozlozeni" min="0" max="100" value="0" aria-label="Rozložení židle na díly">
+        <span aria-hidden="true">rozložená</span>
+        <button type="button" class="model-tlacitko" id="tlacitko-rozlozit">Rozložit</button>
+      </div>
+    </section>
+
+    <section class="dilna" id="dily" aria-label="Díly židle">
+      <div class="wide">
+        <h2 class="dilna-h" data-reveal="mask">Z čeho je složená</h2>
+        <div class="dilna-sloupce" data-stagger=".dilna-bod">
+          <div class="dilna-bod" data-reveal="up">
+            <h3>4 nohy a sedák</h3>
+            <p>Zadní nohy pokračují nad sedák a nesou opěradlo.</p>
+          </div>
+          <div class="dilna-bod" data-reveal="up">
+            <h3>10 příček a lubů</h3>
+            <p>Luby pod sedákem, nízké příčky mezi nohama a dvě příčky opěradla.</p>
+          </div>
+          <div class="dilna-bod" data-reveal="up">
+            <h3>20 čepů, žádný šroub</h3>
+            <p>Každá příčka má na obou koncích čep, který zapadne do dlabu v noze.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="poznamka-pod">
+      <div class="wide">
+        <p>Model je poskládaný v kódu z kvádrů pomocí knihovny Three.js (licence MIT). Rozměry odpovídají skutečné židli v centimetrech.</p>
+        <p><a href="truhlarstvi.html">← Zpět na Letokruh</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wide">
+      <span>© <span data-rok>2026</span> vojtechstar</span>
+      <span>Hostováno na GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+  <script src="../assets/vendor/three/three.min.js"></script>
+  <script src="../assets/zidle-3d.js"></script>
+</body>
+</html>
